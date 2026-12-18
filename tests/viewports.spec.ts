@@ -11,7 +11,8 @@ const PAGES = ['/', '/services/', '/services/technology/', '/work/', '/contact/'
 
 test.describe('viewports', () => {
   for (const width of WIDTHS) {
-    test(`${width}px — no horizontal scroll on key pages`, { timeout: 90_000 }, async ({ page }) => {
+    test(`${width}px — no horizontal scroll on key pages`, async ({ page }) => {
+      test.setTimeout(90_000);
       await page.setViewportSize({ width, height: width < 768 ? 800 : 900 });
 
       for (const path of PAGES) {

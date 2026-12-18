@@ -171,7 +171,9 @@ export function initEnquiry(): void {
         probe.style.opacity = '0';
         document.body.append(probe);
         probe.select();
-        const done = document.execCommand('copy');
+        // execCommand is deprecated but remains the widest fallback.
+        const legacy = document as Document & { execCommand?: (command: string) => boolean };
+        const done = legacy.execCommand?.('copy') ?? false;
         probe.remove();
         if (copyStatus) {
           copyStatus.textContent = done
