@@ -35,6 +35,16 @@ if (existsSync(srcDir)) {
 
     await sharp(input)
       .resize(1600, 1000, { fit: 'cover', position: 'centre' })
+      .avif({ quality: 55, effort: 4 })
+      .toFile(join(outDir, `${name}-1600.avif`));
+
+    await sharp(input)
+      .resize(800, 500, { fit: 'cover', position: 'centre' })
+      .avif({ quality: 58, effort: 4 })
+      .toFile(join(outDir, `${name}-800.avif`));
+
+    await sharp(input)
+      .resize(1600, 1000, { fit: 'cover', position: 'centre' })
       .jpeg({ quality: 80, mozjpeg: true })
       .toFile(join(outDir, `${name}-1600.jpg`));
 

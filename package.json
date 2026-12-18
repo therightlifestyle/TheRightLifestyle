@@ -4,6 +4,21 @@
   "private": true,
   "type": "module",
   "description": "TRL — The Right Lifestyle. Definitive brand website. Ideas deserve execution.",
+  "homepage": "https://therightlifestyle.github.io/TheRightLifestyle/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/therightlifestyle/TheRightLifestyle.git"
+  },
+  "bugs": {
+    "url": "https://github.com/therightlifestyle/TheRightLifestyle/issues"
+  },
+  "keywords": [
+    "trl",
+    "the-right-lifestyle",
+    "astro",
+    "static-site",
+    "brand-website"
+  ],
   "engines": {
     "node": ">=22.12.0"
   },

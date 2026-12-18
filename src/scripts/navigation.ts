@@ -83,9 +83,26 @@ export function initNavigation(): void {
     }
   });
 
-  // Header solid state after scrolling past the top
+  // Header state: solid after the top; chrome hides while scrolling down
+  // (past the hero) and reveals on the way back up. Never while the overlay
+  // is open, and never under reduced motion.
+  let lastY = window.scrollY;
   const onScroll = (): void => {
-    header?.classList.toggle('is-scrolled', window.scrollY > 24);
+    const y = window.scrollY;
+    header?.classList.toggle('is-scrolled', y > 24);
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || open) {
+      header?.classList.remove('is-hidden');
+      lastY = y;
+      return;
+    }
+    const delta = y - lastY;
+    if (Math.abs(delta) > 6) {
+      if (y < 160 || delta < 0) header?.classList.remove('is-hidden');
+      else header?.classList.add('is-hidden');
+      lastY = y;
+    }
   };
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });

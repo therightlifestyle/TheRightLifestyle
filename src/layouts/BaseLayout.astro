@@ -9,6 +9,7 @@ import '../styles/global.css';
 import Seo from '../components/Seo.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import WaFab from '../components/WaFab.astro';
 
 
 interface Props {
@@ -29,10 +30,10 @@ const { title, description, path, image, imageAlt, type, noindex, jsonLd } = Ast
 <html lang="en" class="no-js">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#101820" />
-    <meta name="color-scheme" content="light dark" />
+    <meta name="color-scheme" content="light" />
     <link rel="icon" href="/TheRightLifestyle/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/TheRightLifestyle/images/icon-192.png" />
     <link rel="manifest" href="/TheRightLifestyle/manifest.webmanifest" />
@@ -57,16 +58,21 @@ const { title, description, path, image, imageAlt, type, noindex, jsonLd } = Ast
       <slot />
     </main>
     <SiteFooter />
+    {path !== '/contact/' && path !== '/founder/' && <WaFab />}
     <script>
       import { initMotion } from '../scripts/motion';
       import { initFaq } from '../scripts/faq';
       import { initEcosystem } from '../scripts/ecosystem';
       import { initEnquiry } from '../scripts/enquiry';
+      import { initFab } from '../scripts/fab';
+      import { initToc } from '../scripts/toc';
 
       initMotion();
       initFaq();
       initEcosystem();
       initEnquiry();
+      initFab();
+      initToc();
     </script>
   </body>
 </html>

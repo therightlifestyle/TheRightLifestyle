@@ -14,8 +14,21 @@
   transition:
     background var(--dur) var(--ease-out),
     border-color var(--dur) var(--ease-out),
-    backdrop-filter var(--dur) var(--ease-out);
+    backdrop-filter var(--dur) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
   border-bottom: 1px solid transparent;
+  will-change: transform;
+}
+
+/* Hide while scrolling down (past the hero), reveal on the way back up. */
+.site-header.is-hidden {
+  transform: translateY(-105%);
+}
+
+/* Never hide while the overlay is open or focus lives inside the header. */
+.site-header.is-open,
+.site-header:focus-within.is-hidden {
+  transform: none;
 }
 
 .site-header::before {
@@ -542,4 +555,98 @@ body.nav-open {
   font-family: var(--font-serif);
   font-style: italic;
   color: var(--stone);
+}
+
+/* ── WhatsApp floating action button ───────────────────────────────────── */
+
+.wa-fab {
+  position: fixed;
+  inset-inline-end: max(1rem, env(safe-area-inset-right, 0px));
+  inset-block-end: max(1rem, env(safe-area-inset-bottom, 0px));
+  z-index: var(--z-fab);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.85rem 1.2rem;
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--midnight);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow: 0 12px 32px rgba(16, 24, 32, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(140%);
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    opacity var(--dur-slow) var(--ease-out),
+    visibility 0s linear var(--dur-slow);
+}
+
+.wa-fab.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    opacity var(--dur-slow) var(--ease-out),
+    visibility 0s;
+}
+
+.wa-fab:hover {
+  transform: translateY(-2px);
+}
+
+.wa-fab:active {
+  transform: translateY(0);
+}
+
+.wa-fab svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+@media (max-width: 480px) {
+  .wa-fab {
+    padding: 0.9rem;
+    border-radius: 50%;
+  }
+
+  .wa-fab__label {
+    display: none;
+  }
+}
+
+/* ── Coarse pointers: comfortable hit areas ────────────────────────────── */
+
+@media (pointer: coarse) {
+  .nav-toggle {
+    min-inline-size: 44px;
+    min-block-size: 44px;
+    justify-content: center;
+  }
+
+  .site-footer a,
+  .nav-list a {
+    padding-block: 0.35rem;
+  }
+
+  .linkarrow {
+    padding-block: 0.3rem;
+  }
+
+  .faq__q {
+    min-block-size: 48px;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    /* ~16px prevents iOS zoom-on-focus while staying on the type scale */
+    font-size: max(1rem, var(--text-md));
+  }
 }

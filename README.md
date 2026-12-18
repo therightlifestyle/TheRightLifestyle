@@ -1,5 +1,9 @@
 # TRL — The Right Lifestyle
 
+[![CI](https://github.com/therightlifestyle/TheRightLifestyle/actions/workflows/ci.yml/badge.svg)](https://github.com/therightlifestyle/TheRightLifestyle/actions/workflows/ci.yml)
+[![Deploy](https://github.com/therightlifestyle/TheRightLifestyle/actions/workflows/deploy.yml/badge.svg)](https://github.com/therightlifestyle/TheRightLifestyle/actions/workflows/deploy.yml)
+[![Pages](https://img.shields.io/badge/GitHub%20Pages-live-101820?logo=githubpages&logoColor=F2F0E9)](https://therightlifestyle.github.io/TheRightLifestyle/)
+
 The definitive brand website for TRL, an independent creative & technology
 brand. **Ideas deserve execution.**
 
