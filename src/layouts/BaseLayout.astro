@@ -1,0 +1,79 @@
+---
+import '@fontsource-variable/archivo/standard.css';
+import '@fontsource-variable/inter';
+import '@fontsource/instrument-serif';
+import '@fontsource/instrument-serif/400-italic.css';
+
+import '../styles/global.css';
+
+import Seo from '../components/Seo.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { title, description, path, image, imageAlt, type, noindex, jsonLd } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#101820" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/TheRightLifestyle/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/TheRightLifestyle/images/icon-192.png" />
+    <link rel="manifest" href="/TheRightLifestyle/manifest.webmanifest" />
+    <Seo
+      title={title}
+      description={description}
+      path={path}
+      image={image}
+      imageAlt={imageAlt}
+      type={type}
+      noindex={noindex}
+      jsonLd={jsonLd}
+    />
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SiteHeader />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+    <script>
+      import { initMotion } from '../scripts/motion';
+      import { initFaq } from '../scripts/faq';
+      import { initEcosystem } from '../scripts/ecosystem';
+      import { initEnquiry } from '../scripts/enquiry';
+
+      initMotion();
+      initFaq();
+      initEcosystem();
+      initEnquiry();
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  /* Ensure the fixed header never traps focus behind it */
+  main:focus {
+    outline: none;
+  }
+</style>

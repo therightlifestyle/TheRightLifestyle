@@ -1,0 +1,70 @@
+---
+import Logo from './Logo.astro';
+import { footerNav, footerContact } from '../data/nav';
+import { brand, contact, links, wa, mail } from '../data/brand';
+import { url } from '../utils/url';
+import Tag from './Tag.astro';
+---
+
+<footer class="site-footer">
+  <div class="wrap wrap--wide">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <Logo variant="wordmark" class="wordmark" title="TRL — The Right Lifestyle" />
+        <p class="site-footer__tagline">{brand.tagline}</p>
+        <div class="actions" style="margin-top:1.5rem">
+          <a class="btn btn--lime btn--sm" href={url(links.contact)}>Start a free conversation</a>
+        </div>
+        <div class="hero__proof" style="margin-top:1.4rem">
+          <Tag kind="live" />
+          <Tag kind="request" />
+          <Tag kind="dev" />
+        </div>
+      </div>
+
+      <nav class="site-footer__col" aria-label="Services">
+        <h2>Services</h2>
+        <ul>
+          {footerNav.work.map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}
+        </ul>
+        <h2 style="margin-top:1.6rem">Areas</h2>
+        <ul>
+          {footerNav.areas.map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav class="site-footer__col" aria-label="Brand">
+        <h2>Brand</h2>
+        <ul>
+          {footerNav.brand.map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}
+        </ul>
+        <h2 style="margin-top:1.6rem">Legal</h2>
+        <ul>
+          {footerNav.legal.map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2>Contact</h2>
+        <ul class="site-footer__contact">
+          <li><a href={wa()} target="_blank" rel="noopener noreferrer">WhatsApp {footerContact.phoneDisplay}</a></li>
+          <li><a href={mail()}>{footerContact.email}</a></li>
+          <li><a href={contact.instagram} target="_blank" rel="noopener noreferrer">Instagram {footerContact.instagramHandle}</a></li>
+          <li><a href={contact.tiktok} target="_blank" rel="noopener noreferrer">TikTok {footerContact.tiktokHandle}</a></li>
+          <li>{footerContact.hours}</li>
+          <li>{footerContact.location}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <div class="site-footer__meta">
+        <span>© {new Date().getFullYear()} {brand.fullName}</span>
+        <span>{brand.locationLabel}</span>
+        <a href={url('/sitemap-index.xml')}>Sitemap</a>
+        <a href={url('/.well-known/security.txt')}>security.txt</a>
+      </div>
+      <span class="site-footer__signature">{brand.descriptor} · Ideas deserve execution.</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,218 @@
+/* ==========================================================================
+   Motion — staged reveals, parallax hooks, view transitions, reduced motion.
+   Engineering rule: motion must never shift layout or block content.
+   ========================================================================== */
+
+/* ── Staged scroll reveals (JS adds .js-reveal to <html>) ─────────────── */
+
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(1.4rem);
+  transition:
+    opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.js-reveal [data-reveal='fade'] {
+  transform: none;
+}
+
+.js-reveal [data-reveal='left'] {
+  transform: translateX(-1.6rem);
+}
+
+.js-reveal [data-reveal='right'] {
+  transform: translateX(1.6rem);
+}
+
+/* Single-column layouts: a horizontal nudge would push full-width blocks
+   past the viewport before they reveal — rise instead of slide. */
+@media (max-width: 899px) {
+  .js-reveal [data-reveal='left'],
+  .js-reveal [data-reveal='right'] {
+    transform: translateY(1.4rem);
+  }
+}
+
+.js-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero entrance: staged on load, independent of scroll */
+.js-reveal .hero [data-reveal] {
+  transition-duration: 900ms;
+}
+
+/* ── Page entry ───────────────────────────────────────────────────────── */
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+main {
+  animation: page-in 640ms var(--ease-out) both;
+}
+
+/* ── Signature graphic draw ───────────────────────────────────────────── */
+
+.sig-draw path,
+.sig-draw rect,
+.sig-draw line {
+  stroke-dasharray: var(--dash, 600);
+  stroke-dashoffset: var(--dash, 600);
+  animation: sig-draw 2s var(--ease-out) forwards;
+  animation-play-state: paused;
+}
+
+.sig-draw.is-visible path,
+.sig-draw.is-visible rect,
+.sig-draw.is-visible line,
+.no-js .sig-draw path,
+.no-js .sig-draw rect,
+.no-js .sig-draw line {
+  animation-play-state: running;
+}
+
+@keyframes sig-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ── Magnetic / hover-lift targets (desktop pointer only) ─────────────── */
+
+@media (hover: hover) and (pointer: fine) {
+  .magnetic {
+    transition: transform 320ms var(--ease-spring);
+    will-change: transform;
+  }
+}
+
+/* ── Marquee ticker (capabilities strip) ──────────────────────────────── */
+
+.ticker {
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  padding-block: 0.95rem;
+  position: relative;
+}
+
+.ticker__track {
+  display: flex;
+  gap: 3rem;
+  inline-size: max-content;
+  animation: ticker-scroll 42s linear infinite;
+}
+
+.ticker__track span {
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  display: inline-flex;
+  align-items: center;
+  gap: 3rem;
+  white-space: nowrap;
+}
+
+.ticker__track span::after {
+  content: '';
+  inline-size: 5px;
+  block-size: 5px;
+  background: var(--blue);
+  border-radius: 50%;
+  flex: none;
+}
+
+@keyframes ticker-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ── Cross-document view transitions (Chromium; graceful elsewhere) ───── */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: vt-out 220ms var(--ease-in-out) both;
+}
+
+::view-transition-new(root) {
+  animation: vt-in 380ms var(--ease-out) both;
+}
+
+@keyframes vt-out {
+  to {
+    opacity: 0;
+    transform: translateY(-0.4rem);
+  }
+}
+
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.7rem);
+  }
+}
+
+/* ── Reduced motion: honour the OS setting completely ─────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .js-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+    /* No transitions left to smooth — drop the layer promotion. */
+    will-change: auto;
+  }
+
+  .hero__scroll::after {
+    animation: none;
+  }
+
+  .ticker__track {
+    animation: none;
+    flex-wrap: wrap;
+    inline-size: 100%;
+    justify-content: center;
+  }
+
+  .converge__beam {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .sig-draw path,
+  .sig-draw rect,
+  .sig-draw line {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+}

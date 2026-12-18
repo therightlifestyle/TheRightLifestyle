@@ -1,0 +1,196 @@
+---
+import PageHero from './PageHero.astro';
+import SectionHead from './SectionHead.astro';
+import CtaBand from './CtaBand.astro';
+import Tag from './Tag.astro';
+import Art from './Art.astro';
+import { links, wa, contact } from '../data/brand';
+import type { ServiceDetail as Detail } from '../data/services';
+import { url } from '../utils/url';
+
+interface Props {
+  service: Detail;
+}
+
+const { service: s } = Astro.props;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Services', href: '/services/' },
+  { label: s.area },
+];
+---
+
+<PageHero
+  kicker={`Services · ${s.area}`}
+  title={s.title}
+  lede={s.lead}
+  crumbs={crumbs}
+  figure={{
+    src: `/TheRightLifestyle/images/art-${s.plate}-1600.webp`,
+    srcset: `/TheRightLifestyle/images/art-${s.plate}-800.webp 800w, /TheRightLifestyle/images/art-${s.plate}-1600.webp 1600w`,
+    alt: s.plateAlt,
+    caption: s.figCaption,
+  }}
+>
+  <Fragment slot="actions">
+    <a class="btn btn--lime" href={url(links.contact)}>
+      Start a free conversation <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="btn btn--ghost-light" href={url(links.services)}>All services</a>
+  </Fragment>
+  <Fragment slot="aside">
+    <div class="actions" style="margin-top:1.25rem">
+      <Tag kind={s.status} />
+    </div>
+    <p class="small" style="color:var(--text-on-dark-mute)">{s.startNote}</p>
+  </Fragment>
+</PageHero>
+
+<!-- The problem -->
+<section class="section surface-chalk">
+  <div class="wrap">
+    <div class="split">
+      <div class="stack" data-reveal>
+        <p class="kicker"><span class="section-num">02</span> The problem</p>
+        <h2 class="section-head__title section-head__title--wide" style="font-size:var(--text-3xl)">
+          {s.problemTitle}
+        </h2>
+      </div>
+      <div class="stack" data-reveal>
+        {s.problem.map((p) => <p class="body-lg">{p}</p>)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- What we do + possible scope -->
+<section class="section surface-stone">
+  <div class="wrap">
+    <div class="split split--wide-left">
+      <div class="stack" data-reveal>
+        <p class="kicker"><span class="section-num">03</span> What we do</p>
+        <h2 class="section-head__title" style="font-size:var(--text-2xl)">{s.solutionTitle}</h2>
+        {s.solution.map((p) => <p class="body-lg">{p}</p>)}
+        <div class="actions mt-s">
+          <a class="btn btn--blue" href={url(links.contact)}>
+            Start a free conversation <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+      <div class="stack" data-reveal="right">
+        <h3 class="h3" style="font-size:var(--text-xl)">Possible scope</h3>
+        <p class="small">The final scope is tailored to your requirements and agreed in writing before work begins.</p>
+        <ul class="prose" style="list-style:disc; padding-inline-start:1.3em; color:var(--text-soft); display:flex; flex-direction:column; gap:0.55rem">
+          {s.scope.map((item) => <li style="font-size:var(--text-sm); line-height:1.6">{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Deliverables + timeline -->
+<section class="section surface-chalk">
+  <div class="wrap">
+    <SectionHead
+      num="04"
+      title="Possible deliverables."
+      lede="Defined for your project in the proposal — nothing is assumed before then."
+    >
+      <Fragment slot="kicker">Deliverables</Fragment>
+    </SectionHead>
+
+    <div class="split split--wide-left">
+      <div class="deliverables" data-reveal="fade">
+        {
+          s.deliverables.map((d) => (
+            <div class="deliverable">
+              <b>{d.title}</b>
+              <span>{d.text}</span>
+            </div>
+          ))
+        }
+      </div>
+      <div class="stack" data-reveal="right">
+        <h3 class="h4" style="font-size:var(--text-lg)">Timeline</h3>
+        <dl class="facts">
+          {
+            s.timeline.map(([k, v]) => (
+              <div class="fact">
+                <dt>{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <Art
+          name={`plate-${s.plate}`}
+          alt={s.plateAlt}
+          caption={s.figCaption}
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section class="section surface-dark">
+  <div class="wrap">
+    <SectionHead
+      num="05"
+      title="How a project in this area runs."
+      lede="Same process as every TRL engagement: conversation, written proposal, approval, execution, handover."
+    >
+      <Fragment slot="kicker">Process</Fragment>
+    </SectionHead>
+
+    <div class="split">
+      <div class="steps" data-reveal="fade">
+        {
+          s.process.slice(0, 3).map((step) => (
+            <div class="step">
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="steps" data-reveal="fade" style="counter-reset:step 3">
+        {
+          s.process.slice(3).map((step) => (
+            <div class="step">
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Honest example -->
+<section class="section surface-chalk">
+  <div class="wrap">
+    <div class="split">
+      <div class="stack" data-reveal>
+        <p class="kicker"><span class="section-num">06</span> Examples</p>
+        <h2 class="section-head__title" style="font-size:var(--text-2xl)">{s.exampleTitle}</h2>
+      </div>
+      <div class="stack" data-reveal>
+        {s.example.map((p) => <p class="body-lg">{p}</p>)}
+        <div class="actions mt-s">
+          <a class="linkarrow" href={url(links.work)}>See the work that does exist <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<CtaBand title={s.ctaTitle.replace(/\.$/, '') + '.'} text={s.ctaText}>
+  <a class="btn btn--lime btn--lg magnetic" href={url(links.contact)}>
+    Start a free conversation <span class="btn__arrow" aria-hidden="true">→</span>
+  </a>
+  <a class="btn btn--ghost-light btn--lg" href={wa()} target="_blank" rel="noopener noreferrer">
+    WhatsApp {contact.phoneDisplay}
+  </a>
+</CtaBand>

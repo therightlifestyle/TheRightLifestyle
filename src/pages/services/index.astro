@@ -1,0 +1,203 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Tag from '../../components/Tag.astro';
+import { services } from '../../data/services';
+import { links, status, wa } from '../../data/brand';
+import { url } from '../../utils/url';
+
+const legend = [
+  {
+    kind: 'live' as const,
+    title: 'Available now',
+    text: 'Scoped, priced and delivered as described. Booked through a short conversation and a written agreement.',
+  },
+  {
+    kind: 'request' as const,
+    title: 'By request',
+    text: 'Real capability, accepted case by case depending on fit, timing and the size of the brief. Ask before assuming.',
+  },
+  {
+    kind: 'dev' as const,
+    title: 'In development',
+    text: 'Not for sale. Announced so the direction is clear — never presented as something you can buy today.',
+  },
+];
+---
+
+<BaseLayout
+  title="Services"
+  description="TRL's four areas of work — Business, Creative, Technology and Ventures — each with clear deliverables, honest availability labels and a simple way to start. Free first conversation."
+  path="/services/"
+>
+  <PageHero
+    kicker="Services"
+    title="What TRL does — grouped, explained, honestly labelled."
+    lede="Four areas of work. Inside each one every service says what it is, who it helps, what you receive and how to start."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Services' }]}
+    figure={{
+      src: '/TheRightLifestyle/images/art-technology-1600.webp',
+      srcset: '/TheRightLifestyle/images/art-technology-800.webp 800w, /TheRightLifestyle/images/art-technology-1600.webp 1600w',
+      alt: 'Brushed steel and dark glass meeting at precise angles, lit by a thin electric blue edge light.',
+      caption: 'Available now · by request · in development',
+    }}
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--lime" href={url(links.contact)}>
+        Start a free conversation <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="btn btn--ghost-light" href={url(links.pricing)}>How pricing works</a>
+    </Fragment>
+    <Fragment slot="aside">
+      <div class="actions" style="margin-top:1.25rem">
+        <Tag kind="live" />
+        <Tag kind="request" />
+        <Tag kind="dev" />
+      </div>
+      <p class="small" style="color:var(--text-on-dark-mute)">
+        Every service on this site carries one of three labels, so nothing is presented as
+        purchasable before it can be delivered.
+      </p>
+    </Fragment>
+  </PageHero>
+
+  <!-- The four areas -->
+  <section class="section surface-chalk" aria-labelledby="areas-title">
+    <div class="wrap wrap--wide">
+      <SectionHead
+        num="01"
+        title="Start with the area that matches your problem."
+        lede="Each area opens into a full page: the problem it solves, possible scope, deliverables, timeline and process."
+      >
+        <Fragment slot="kicker">The four areas</Fragment>
+      </SectionHead>
+
+      <div class="grid grid--4">
+        {
+          services.map((s) => (
+            <a class="card" href={url(`/services/${s.slug}/`)} data-reveal>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem">
+                <span class="card__num">{s.num}</span>
+                <Tag kind={s.status} />
+              </div>
+              <h3 class="card__title">{s.area}</h3>
+              <p>{s.problem[0].split('.')[0]}.</p>
+              <span class="card__foot">
+                <span>Explore</span>
+                <span class="card__arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- How the labels work -->
+  <section class="section surface-stone" aria-labelledby="labels-title">
+    <div class="wrap">
+      <SectionHead
+        num="02"
+        title="Three statuses, no ambiguity."
+        lede="A service is only marked “available now” when TRL can deliver it properly, start to finish."
+      >
+        <Fragment slot="kicker">How the labels work</Fragment>
+      </SectionHead>
+
+      <div class="legend">
+        {
+          legend.map((item) => (
+            <div class="legend__item" data-reveal>
+              <Tag kind={item.kind} />
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- At a glance -->
+  <section class="section surface-chalk" aria-labelledby="glance-title">
+    <div class="wrap">
+      <SectionHead
+        num="03"
+        title="All four, at a glance."
+        lede="Choose a page for the full detail."
+      >
+        <Fragment slot="kicker">Detail</Fragment>
+      </SectionHead>
+
+      <div class="rows" data-reveal="fade">
+        {
+          services.map((s) => (
+            <a class="row" href={url(`/services/${s.slug}/`)}>
+              <span class="row__title">
+                {s.area} <span class="small" style="display:block; font-weight:400; text-transform:none; letter-spacing:0; color:var(--text-mute)">{status[s.status].label}</span>
+              </span>
+              <span class="row__desc">{s.lead}</span>
+              <span class="row__meta">
+                <Tag kind={s.status} />
+                <span class="row__arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Not sure which area -->
+  <section class="section surface-dark">
+    <div class="wrap">
+      <div class="split split--wide-left">
+        <div class="stack" data-reveal>
+          <p class="kicker" style="color:var(--silver)"><span class="section-num">04</span> Not sure which area</p>
+          <h2 class="section-head__title" style="font-size:var(--text-3xl)">Start with your requirements.</h2>
+          <p class="body-lg">
+            If something is not moving, tell us what is happening. We will discuss the situation
+            first, then recommend an approach and prepare a tailored proposal. A process map, audit
+            or other assessment is only included if it is agreed as paid project work.
+          </p>
+          <div class="actions mt-s">
+            <a class="btn btn--lime" href={wa()} target="_blank" rel="noopener noreferrer">
+              Free conversation on WhatsApp
+            </a>
+            <a class="linkarrow linkarrow--light" href={url(links.pricing)}>How pricing works <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="contact-card card--dark" data-reveal="right" style="background:var(--bg-dark-raised); border-color:var(--line-dark)">
+          <p class="kicker" style="color:var(--silver)"><span class="section-num">Free</span> To start</p>
+          <h3 class="h3" style="font-size:var(--text-xl); margin-top:0.75rem">Discussion first. Decisions together.</h3>
+          <dl class="facts" style="margin-top:1.25rem; border-color:var(--line-dark)">
+            <div class="fact" style="border-color:var(--line-dark)">
+              <dt>Initial discussion</dt>
+              <dd style="color:var(--chalk)">Free — no consultation charge</dd>
+            </div>
+            <div class="fact" style="border-color:var(--line-dark)">
+              <dt>Next step</dt>
+              <dd style="color:var(--chalk)">A tailored written proposal if there is a fit</dd>
+            </div>
+            <div class="fact" style="border-color:var(--line-dark)">
+              <dt>Before work</dt>
+              <dd style="color:var(--chalk)">Scope, fixed price and terms agreed in writing</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Tell us the <em>problem,</em> not the solution."
+    text="Describe what is not working. We will suggest the smallest useful intervention — even if that means a service outside the ones listed here."
+  >
+    <a class="btn btn--lime btn--lg magnetic" href={url(links.contact)}>
+      Start a free conversation <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="btn btn--ghost-light btn--lg" href={url(links.process)}>See how we work</a>
+  </CtaBand>
+</BaseLayout>

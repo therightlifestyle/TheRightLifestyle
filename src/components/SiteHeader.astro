@@ -1,0 +1,122 @@
+---
+import Logo from './Logo.astro';
+import { primaryNav, overlayNav } from '../data/nav';
+import { brand, contact, links, wa, mail } from '../data/brand';
+import { url } from '../utils/url';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => {
+  const target = url(href);
+  if (target === url('/')) return path === target;
+  return path.startsWith(target);
+};
+---
+
+<header class="site-header" data-header>
+  <div class="site-header__inner wrap wrap--wide">
+    <a
+      class="site-logo"
+      href={url('/')}
+      aria-label={`${brand.fullName} — ${brand.descriptor} — home`}
+    >
+      <Logo variant="monogram" class="site-logo__mark" title="TRL" />
+      <Logo variant="wordmark" class="site-logo__word" title="TRL — The Right Lifestyle" />
+      <span class="site-logo__sub">{brand.descriptor}</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      {
+        primaryNav.map((item) => (
+          <a href={url(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="site-header__actions">
+      <button
+        type="button"
+        class="nav-toggle"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="explore-overlay"
+      >
+        <span class="nav-toggle__label--open">Explore</span>
+        <span class="nav-toggle__label--close">Close</span>
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Full-screen explore overlay -->
+<div
+  class="nav-overlay"
+  id="explore-overlay"
+  data-nav-overlay
+  role="dialog"
+  aria-modal="true"
+  aria-label="Explore TRL"
+  hidden
+>
+  <div class="nav-overlay__inner wrap wrap--wide">
+    <div class="nav-overlay__grid">
+      <div class="stagger">
+        <p class="nav-overlay__label">Explore</p>
+        <ul class="nav-list">
+          {
+            overlayNav.explore.map((item, i) => (
+              <li>
+                <a href={url(item.href)}>
+                  <span class="idx">{String(i + 1).padStart(2, '0')}</span>
+                  <span>{item.label}</span>
+                  <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="nav-overlay__aside">
+        <div class="stagger nav-overlay__card">
+          <h2>Start with a free conversation.</h2>
+          <p>{brand.positioningShort}</p>
+          <div class="nav-overlay__links">
+            <a href={wa()}>WhatsApp {contact.phoneDisplay}</a>
+            <a href={mail()}>{contact.email}</a>
+            <a href={url(links.contact)}>Open the enquiry form</a>
+          </div>
+        </div>
+
+        <div class="stagger nav-overlay__card">
+          <h2>The four areas</h2>
+          <div class="nav-overlay__links">
+            {
+              overlayNav.services.map((item) => (
+                <a href={url(item.href)}>{item.label}</a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-overlay__foot stagger">
+      <span>{brand.tagline}</span>
+      <div class="nav-overlay__social">
+        <a href={contact.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href={contact.tiktok} target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href={url(links.pricing)}>Pricing</a>
+        <a href={url(links.faq)}>FAQ</a>
+      </div>
+      <span>{brand.locationLabel}</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initNavigation } from '../scripts/navigation';
+  initNavigation();
+</script>

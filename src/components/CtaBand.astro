@@ -1,0 +1,24 @@
+---
+interface Props {
+  title: string;
+  text?: string;
+}
+
+const { title, text } = Astro.props;
+---
+
+<section class="section cta-band" aria-labelledby="cta-title">
+  <div class="cta-band__glow" aria-hidden="true"></div>
+  <div class="wrap wrap--wide cta-band__inner">
+    <div data-reveal>
+      <p class="kicker" style="color:var(--silver)"><span class="section-num">Next</span> Start here</p>
+      <h2 class="cta-band__title" id="cta-title" set:html={title} />
+    </div>
+    <div class="stack" data-reveal>
+      {text && <p class="cta-band__text">{text}</p>}
+      <div class="actions">
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>

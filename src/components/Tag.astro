@@ -1,0 +1,13 @@
+---
+import { status, type StatusKey } from '../data/brand';
+
+interface Props {
+  kind: StatusKey | 'neutral';
+  label?: string;
+}
+
+const { kind, label } = Astro.props;
+const info = kind === 'neutral' ? { label: 'Note', className: 'tag--neutral' } : status[kind];
+---
+
+<span class:list={['tag', info.className]}>{label ?? info.label}</span>
