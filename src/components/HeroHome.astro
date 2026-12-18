@@ -1,0 +1,128 @@
+---
+import { brand, links } from '../data/brand';
+import { url } from '../utils/url';
+import Tag from './Tag.astro';
+
+/**
+ * Homepage hero — cinematic typography plus the signature visual:
+ * four disciplines (Business, Creative, Technology, Ventures) converging
+ * into one coherent TRL identity. Layered SVG depth + pointer parallax;
+ * fully legible with motion disabled.
+ */
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__stage" data-hero-stage aria-hidden="true">
+    <div class="hero__grid-lines"></div>
+    <div class="converge" style="position:absolute; inset-block: 50% auto; inset-inline-end: clamp(-6rem, -4vw, 2rem); transform: translateY(-50%); max-inline-size: min(46vw, 36rem);">
+      <svg class="converge__svg" viewBox="0 0 640 640" fill="none">
+        <defs>
+          <linearGradient id="beamGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#315CFF" stop-opacity="0.2" />
+            <stop offset="1" stop-color="#315CFF" stop-opacity="1" />
+          </linearGradient>
+          <radialGradient id="coreGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#315CFF" stop-opacity="0.4" />
+            <stop offset="1" stop-color="#315CFF" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- ambient depth rings -->
+        <circle cx="320" cy="320" r="238" stroke="rgba(242,240,233,0.09)" />
+        <circle cx="320" cy="320" r="176" stroke="rgba(242,240,233,0.07)" stroke-dasharray="3 7" />
+        <circle cx="320" cy="320" r="118" fill="url(#coreGlow)" />
+
+        <!-- converging beams -->
+        <path class="converge__beam" d="M250 176 L262 250" />
+        <path class="converge__beam converge__beam--2" d="M392 176 L378 250" />
+        <path class="converge__beam converge__beam--3" d="M250 464 L262 390" />
+        <path class="converge__beam converge__beam--4" d="M392 464 L378 390" />
+
+        <!-- shard · Business -->
+        <g class="converge__shard-group">
+          <path class="converge__shard converge__shard--active" d="M74 96 H236 L252 112 V164 L236 180 H74 L58 164 V112 Z" />
+          <text class="converge__label" x="78" y="130">BUSINESS</text>
+          <text class="converge__label converge__label--sub" x="78" y="152">STRATEGY · SETUP · OPERATIONS</text>
+          <circle cx="236" cy="112" r="3.5" fill="#315CFF" />
+        </g>
+
+        <!-- shard · Creative -->
+        <g class="converge__shard-group">
+          <path class="converge__shard" d="M388 96 H550 L566 112 V164 L550 180 H388 L372 164 V112 Z" />
+          <text class="converge__label" x="412" y="130">CREATIVE</text>
+          <text class="converge__label converge__label--sub" x="412" y="152">IDENTITY · DESIGN · CONTENT</text>
+          <circle cx="404" cy="112" r="3.5" fill="#C7F36B" />
+        </g>
+
+        <!-- shard · Technology -->
+        <g class="converge__shard-group">
+          <path class="converge__shard" d="M74 460 H236 L252 476 V528 L236 544 H74 L58 528 V476 Z" />
+          <text class="converge__label" x="78" y="494">TECHNOLOGY</text>
+          <text class="converge__label converge__label--sub" x="78" y="516">SITES · AUTOMATION · SYSTEMS</text>
+          <circle cx="236" cy="476" r="3.5" fill="#315CFF" />
+        </g>
+
+        <!-- shard · Ventures -->
+        <g class="converge__shard-group">
+          <path class="converge__shard" d="M388 460 H550 L566 476 V528 L550 544 H388 L372 528 V476 Z" />
+          <text class="converge__label" x="412" y="494">VENTURES</text>
+          <text class="converge__label converge__label--sub" x="412" y="516">PRODUCTS · TOOLS · PLATFORMS</text>
+          <circle cx="404" cy="476" r="3.5" fill="#E66F48" />
+        </g>
+
+        <!-- core · one TRL identity -->
+        <g>
+          <rect x="248" y="248" width="144" height="144" rx="26" class="converge__core" />
+          <rect x="262" y="262" width="116" height="116" rx="18" class="converge__core-ring" />
+          <circle cx="320" cy="320" r="54" class="converge__pulse" />
+          <text x="320" y="330" text-anchor="middle" class="converge__core-text">TRL</text>
+          <rect x="300" y="348" width="40" height="4" rx="2" fill="#315CFF" />
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div class="wrap wrap--wide hero__inner">
+    <div class="hero__copy">
+      <p class="hero__brandline" data-reveal>
+        <b>TRL®</b>
+        <span class="dot" aria-hidden="true"></span>
+        <span>{brand.descriptor}</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>{brand.locationLabel}</span>
+      </p>
+
+      <h1 class="hero__title" id="hero-title" data-reveal>
+        Ideas deserve<br />
+        <em>execution<span class="period">.</span></em>
+      </h1>
+
+      <p class="hero__sub" data-reveal>
+        Business thinking. Creative direction. Technology. Real-world execution.
+      </p>
+
+      <div class="actions hero__actions" data-reveal>
+        <a class="btn btn--blue btn--lg magnetic" href={url(links.services)}>
+          Explore TRL <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn--ghost-light btn--lg" href="#ecosystem">
+          Discover what we do <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="hero__proof" data-reveal>
+        <Tag kind="live" label="Technology · available now" />
+        <Tag kind="request" label="Business & creative · by request" />
+        <Tag kind="dev" label="Ventures · in development" />
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap wrap--wide hero__meta" data-reveal="fade">
+    <span>Ideas deserve execution.</span>
+    <span>Business · Creative · Technology · Ventures</span>
+    <span>Free first conversation</span>
+  </div>
+
+  <div class="hero__scroll" aria-hidden="true">Scroll</div>
+</section>

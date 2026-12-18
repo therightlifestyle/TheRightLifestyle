@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Test output
+test-results/
+playwright-report/
+blob-report/
+shots/
+.bundled-chromium.json
+
+# Read-only legacy reference (cloned locally, never committed)
+_reference/
+
+# Logs & editor
+*.log
+.DS_Store
+.vscode/
+.idea/
+
+# Env
+.env
+.env.*
+
+# Google Drive spec (working reference, not part of the site)
+google_drive/

@@ -1,0 +1,280 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Art from '../components/Art.astro';
+import { brand, links } from '../data/brand';
+import { services } from '../data/services';
+import { url } from '../utils/url';
+---
+
+<BaseLayout
+  title="About TRL"
+  description="TRL — The Right Lifestyle is a creative and technology brand built to make ideas usable: business thinking, creative work and technology brought together with honest labelling and a philosophy of creating room for others."
+  path="/about/"
+>
+  <PageHero
+    kicker="About TRL"
+    title="A creative and technology brand, built to make ideas usable."
+    lede={brand.positioning}
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'About' }]}
+    figure={{
+      src: '/TheRightLifestyle/images/art-studio-1600.webp',
+      srcset: '/TheRightLifestyle/images/art-studio-800.webp 800w, /TheRightLifestyle/images/art-studio-1600.webp 1600w',
+      alt: 'A calm modern studio interior: long table, framed prints and a single accent chair under soft directional light.',
+      caption: 'Rawalpindi, Pakistan · creative · business · technology',
+    }}
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--lime" href={url(links.contact)}>
+        Start a free conversation <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="btn btn--ghost-light" href={url(links.work)}>See the work</a>
+    </Fragment>
+    <Fragment slot="aside">
+      <div class="actions" style="margin-top:1.25rem">
+        <span class="tag tag--live">Founder-led</span>
+        <span class="tag tag--request">Remote-first</span>
+      </div>
+      <p class="small" style="color:var(--text-on-dark-mute)">
+        Direct contact, written scope, honest labels.
+      </p>
+    </Fragment>
+  </PageHero>
+
+  <!-- What TRL is -->
+  <section class="section surface-chalk" aria-labelledby="what-title">
+    <div class="wrap">
+      <div class="split">
+        <div class="stack" data-reveal>
+          <p class="kicker"><span class="section-num">01</span> What TRL is</p>
+          <h2 class="section-head__title section-head__title--wide" id="what-title" style="font-size:var(--text-3xl)">
+            Three disciplines, one practical point of view.
+          </h2>
+        </div>
+        <div class="stack" data-reveal>
+          <p class="body-lg">
+            TRL sits where business thinking, creative work and technology meet. Not because those
+            words look good together on a homepage, but because most real problems need all three:
+            a clear decision about what to do, a design that makes it legible, and a system that
+            keeps it running.
+          </p>
+          <p class="body-lg">
+            A brand identity without a business model is decoration. A website without a next step
+            is a brochure. Automation without an understanding of the process just moves the mess
+            faster.
+          </p>
+          <p class="body-lg">So the work starts with the situation, not the deliverable.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why it exists -->
+  <section class="section surface-stone" aria-labelledby="why-title">
+    <div class="wrap">
+      <SectionHead
+        num="02"
+        title="Useful opportunities should not be a closed door."
+        lede="Why the brand exists, in three parts."
+      >
+        <Fragment slot="kicker">Why it exists</Fragment>
+      </SectionHead>
+
+      <div class="grid grid--3">
+        <div class="card" data-reveal>
+          <span class="card__num">01</span>
+          <h3 class="card__title">Access</h3>
+          <p>
+            Good advice, decent design and working software are usually sold in packages priced
+            for companies that already have them. TRL exists to make a serious version reachable
+            for individuals and small businesses in Pakistan.
+          </p>
+          <span class="card__foot"><span>Services</span><span class="card__arrow" aria-hidden="true">→</span></span>
+        </div>
+        <div class="card" data-reveal>
+          <span class="card__num">02</span>
+          <h3 class="card__title">Execution</h3>
+          <p>
+            Ideas are abundant; finished ones are not. The brand is built around doing the
+            unglamorous part — writing the page, wiring the flow, testing the form, handing it
+            over.
+          </p>
+          <span class="card__foot"><span>The process</span><span class="card__arrow" aria-hidden="true">→</span></span>
+        </div>
+        <div class="card" data-reveal>
+          <span class="card__num">03</span>
+          <h3 class="card__title">Opportunity</h3>
+          <p>
+            Every project should leave the owner with something reusable: a documented process, a
+            system they can run, a skill they did not have before.
+          </p>
+          <span class="card__foot"><span>The philosophy</span><span class="card__arrow" aria-hidden="true">→</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Facts + mission -->
+  <section class="section surface-chalk" aria-labelledby="mission-title">
+    <div class="wrap">
+      <div class="split split--visual">
+        <div class="stack" data-reveal>
+          <p class="kicker"><span class="section-num">03</span> Mission</p>
+          <h2 class="section-head__title" id="mission-title" style="font-size:var(--text-3xl)">
+            Help people convert ambition into something that works.
+          </h2>
+          <p class="body-lg">
+            Concretely: clearer brands, faster websites, simpler operations, and fewer hours lost
+            to work that a machine should be doing.
+          </p>
+          <div class="actions mt-s">
+            <a class="linkarrow" href={url(links.services)}>See the four areas <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div data-reveal="right">
+          <dl class="facts">
+            <div class="fact"><dt>Brand</dt><dd>TRL — The Right Lifestyle</dd></div>
+            <div class="fact"><dt>Base</dt><dd>{brand.locationLabel}</dd></div>
+            <div class="fact"><dt>Working model</dt><dd>Founder-led, remote-first, written scope</dd></div>
+            <div class="fact"><dt>Languages</dt><dd>{brand.languages}</dd></div>
+            <div class="fact"><dt>Status</dt><dd>Accepting a limited number of projects</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy -->
+  <section class="section surface-dark" aria-labelledby="phil-title">
+    <div class="wrap wrap--wide">
+      <div class="split split--visual">
+        <div data-reveal="left">
+          <Art
+            name="art-business"
+            alt="An editorial desk study: chart paper, a steel ruler and a midnight notebook under directional studio light."
+          />
+        </div>
+        <div class="stack" data-reveal>
+          <p class="kicker" style="color:var(--silver)"><span class="section-num">04</span> Philosophy</p>
+          <blockquote class="quote" style="margin-top:0.75rem">
+            <span class="quote__mark" aria-hidden="true">“</span>{brand.philosophy}<span class="quote__mark" aria-hidden="true">”</span>
+          </blockquote>
+          <p class="body-lg">
+            A business that only serves its owner is a job with extra paperwork. The version worth
+            building creates room for someone else — a person who can take over a process, a
+            customer who gets an answer, a family that benefits from the effort.
+          </p>
+          <p class="body-lg">
+            Practically, that means favouring work that can be understood and maintained by the
+            person who owns it, and documenting as we go.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Standards / approach -->
+  <section class="section surface-stone" aria-labelledby="standards-title">
+    <div class="wrap">
+      <SectionHead
+        num="05"
+        title="How the work is actually done."
+        lede="Four standards that hold across every engagement."
+      >
+        <Fragment slot="kicker">Standards</Fragment>
+      </SectionHead>
+
+      <div class="grid grid--2">
+        <div class="card" data-reveal>
+          <span class="card__num">01</span>
+          <h3 class="card__title">Understand before proposing</h3>
+          <p>We ask what happens today, who does it, and where it breaks. The first useful output is often a written map, not a design.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="card__num">02</span>
+          <h3 class="card__title">Agree scope in writing</h3>
+          <p>Deliverables, sequence, timeline and price are set before work starts. Changes are quoted, not absorbed silently.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="card__num">03</span>
+          <h3 class="card__title">Build in small, testable steps</h3>
+          <p>You see progress early. Nothing important is revealed for the first time at the end.</p>
+        </div>
+        <div class="card" data-reveal>
+          <span class="card__num">04</span>
+          <h3 class="card__title">Hand over properly</h3>
+          <p>Files, access, notes and a walkthrough. If you want to take it in-house, you can.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Four areas -->
+  <section class="section surface-chalk" aria-labelledby="areas-title">
+    <div class="wrap">
+      <SectionHead
+        num="06"
+        title="The four areas, honestly labelled."
+        lede="TRL communicates the overall vision without suggesting that every future idea, service or product is already operational."
+      >
+        <Fragment slot="kicker">The areas</Fragment>
+      </SectionHead>
+      <div class="rows" data-reveal="fade">
+        {
+          services.map((s) => (
+            <a class="row" href={url(`/services/${s.slug}/`)}>
+              <span class="row__title">{s.num} · {s.area}</span>
+              <span class="row__desc">{s.lead}</span>
+              <span class="row__meta">
+                <span class="row__arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Long-term vision -->
+  <section class="section surface-dark" aria-labelledby="vision-title">
+    <div class="wrap wrap--wide">
+      <div class="split split--visual">
+        <div class="stack" data-reveal>
+          <p class="kicker" style="color:var(--silver)"><span class="section-num">07</span> Long-term vision</p>
+          <h2 class="section-head__title" id="vision-title" style="font-size:var(--text-3xl)">From services to products.</h2>
+          <p class="body-lg">
+            TRL is deliberately starting as a service brand. Client work funds the next stage:
+            digital products, tools and platforms that make the same value available to people who
+            cannot hire anyone yet.
+          </p>
+          <p class="body-lg">
+            Those products are in development, and the site says so. Nothing on this website
+            pretends to be further along than it is.
+          </p>
+          <div class="actions mt-s">
+            <a class="linkarrow linkarrow--light" href={url(links.ventures)}>See what is in development <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div data-reveal="right">
+          <Art
+            name="art-ventures"
+            alt="A matte black product prototype on a concrete plinth, rimmed with a thin signal-lime light."
+            caption="Concept visual · not a released product"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Start with TRL for <em>free.</em>"
+    text="The initial conversation is free. We will discuss your needs, then prepare a tailored written proposal for you to review before any paid work begins."
+  >
+    <a class="btn btn--lime btn--lg magnetic" href={url(links.contact)}>
+      Start a free conversation <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="btn btn--ghost-light btn--lg" href={url(links.services)}>Explore services</a>
+  </CtaBand>
+</BaseLayout>

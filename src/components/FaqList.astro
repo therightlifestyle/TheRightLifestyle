@@ -1,0 +1,38 @@
+---
+import { faqs } from '../data/faqs';
+
+interface Props {
+  items?: { q: string; a: string[] }[];
+}
+
+const { items = faqs } = Astro.props;
+---
+
+<div class="faq">
+  {
+    items.map((item, i) => (
+      <div class="faq__item">
+        <h3 style="font:inherit">
+          <button
+            type="button"
+            class="faq__q"
+            data-faq-q
+            aria-expanded={i === 0 ? 'true' : 'false'}
+            aria-controls={`faq-a-${i}`}
+            id={`faq-q-${i}`}
+          >
+            <span>{item.q}</span>
+            <span class="faq__icon" aria-hidden="true" />
+          </button>
+        </h3>
+        <div class="faq__a" id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`}>
+          <div>
+            {item.a.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+        </div>
+      </div>
+    ))
+  }
+</div>

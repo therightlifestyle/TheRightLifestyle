@@ -1,0 +1,80 @@
+---
+import { services } from '../data/services';
+import { status } from '../data/brand';
+import { url } from '../utils/url';
+import Tag from './Tag.astro';
+
+/**
+ * The interactive four-discipline ecosystem.
+ * Desktop: accessible tablist (arrow-key navigation).
+ * Mobile / no-JS: every panel is simply visible, stacked.
+ */
+---
+
+<div class="eco" data-tabs>
+  <div class="eco__list" role="tablist" aria-label="TRL disciplines">
+    {
+      services.map((s, i) => (
+        <button
+          type="button"
+          class="eco__tab"
+          role="tab"
+          id={`eco-tab-${s.slug}`}
+          aria-controls={`eco-panel-${s.slug}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+        >
+          <span class="idx">{s.num}</span>
+          <span>{s.area}</span>
+          <span class="status">
+            <Tag kind={s.status} />
+          </span>
+        </button>
+      ))
+    }
+  </div>
+
+  <div class="eco__panels">
+    {
+      services.map((s, i) => (
+        <div
+          class="eco__panel"
+          role="tabpanel"
+          id={`eco-panel-${s.slug}`}
+          aria-labelledby={`eco-tab-${s.slug}`}
+          hidden={i === 0 ? undefined : true}
+        >
+          <figure class="fig fig--wide">
+            <img
+              src={`/TheRightLifestyle/images/art-${s.plate}-800.webp`}
+              srcset={`/TheRightLifestyle/images/art-${s.plate}-800.webp 800w, /TheRightLifestyle/images/art-${s.plate}-1600.webp 1600w`}
+              sizes="(max-width: 960px) 100vw, 46vw"
+              width="1600"
+              height="1000"
+              alt={s.plateAlt}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          </figure>
+          <div>
+            <h3 class="eco__panel-title">
+              {s.num} · {s.area}
+            </h3>
+            <p>{s.solution[0]}</p>
+            <ul class="eco__deliverables" style="margin-top:1rem">
+              {s.scope.slice(0, 4).map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+            <div class="actions" style="margin-top:1.35rem">
+              <a class="btn btn--ghost btn--sm" href={url(`/services/${s.slug}/`)}>
+                Explore {s.area} <span class="btn__arrow" aria-hidden="true">→</span>
+              </a>
+              <span class="small">{status[s.status].label}</span>
+            </div>
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</div>

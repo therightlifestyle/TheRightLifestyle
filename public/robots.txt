@@ -1,0 +1,5 @@
+# TRL — The Right Lifestyle
+User-agent: *
+Allow: /
+
+Sitemap: https://therightlifestyle.github.io/TheRightLifestyle/sitemap-index.xml

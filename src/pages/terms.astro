@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { brand, contact, legal, links, wa } from '../data/brand';
+import { url } from '../utils/url';
+
+const sections: { id: string; heading: string; body: string[] }[] = [
+  {
+    id: 'agreement',
+    heading: '1 · Agreement',
+    body: [
+      `These terms apply to services provided by ${brand.fullName}, based in ${brand.locationLabel}. By engaging TRL, you agree to them. Where a written project scope says something different, the scope takes precedence for that project.`,
+    ],
+  },
+  {
+    id: 'services',
+    heading: '2 · Services',
+    body: [
+      'TRL provides business guidance, creative work and technology services as described on this website. Services marked “by request” are accepted at TRL’s discretion. Services marked “in development” are not offered for sale, and no payment is accepted for them.',
+      'The initial project discussion is free and has no consultation charge. It does not include research, audit, strategy documents, design, development, implementation or any completed deliverable. Any paid assessment or project work is described in a proposal and requires approval before it begins.',
+    ],
+  },
+  {
+    id: 'quotes',
+    heading: '3 · Proposals and scope',
+    body: [
+      'Before work begins, TRL provides a tailored written proposal based on the requirements discussed. It states the scope, deliverables, timeline, fixed project price, payment schedule and exclusions, including any known third-party costs.',
+      'The agreed fixed price covers the defined scope. The proposal takes effect only when both sides approve it in writing. Any validity period is stated in the proposal. Work outside the agreed scope is described and priced separately, and does not begin until approved in writing.',
+    ],
+  },
+  {
+    id: 'payment',
+    heading: '4 · Payment',
+    body: [
+      'The payment schedule is defined in the approved proposal. There is no default deposit percentage or payment split; the schedule is agreed for each project before work begins.',
+      `Payment instructions are provided with the approved proposal. Always confirm account details directly on WhatsApp ${contact.phoneDisplay} or by email before sending money. TRL is not responsible for payments made to details obtained elsewhere.`,
+      'Invoices and payment confirmations are issued in writing. Late payment may pause work as described in the proposal.',
+    ],
+  },
+  {
+    id: 'delivery',
+    heading: '5 · Delivery and timelines',
+    body: [
+      'Timelines begin when the agreed content, access and approvals are provided. Delays caused by missing content, unavailable approvers or third-party services extend the timeline proportionally.',
+      'Where relevant, work is shown on a staging link and launches after written approval.',
+    ],
+  },
+  {
+    id: 'revisions',
+    heading: '6 · Feedback and revisions',
+    body: [
+      'Review rounds, approvals and revision limits are stated in the proposal. Requests that change the agreed scope are discussed and priced separately. No additional work begins without written approval.',
+    ],
+  },
+  {
+    id: 'ownership',
+    heading: '7 · Ownership and licences',
+    body: [
+      'On final payment, you own the deliverables created specifically for you: design files, written content, code and accounts. TRL retains ownership of its own pre-existing tools, methods and internal components, and grants you a perpetual licence to use them as part of the delivered work.',
+      'Third-party assets (fonts, libraries, stock images) remain under their own licences, which are listed at handover where relevant.',
+    ],
+  },
+  {
+    id: 'client',
+    heading: '8 · Your responsibilities',
+    body: [
+      'You confirm that material you supply — text, images, logos, data — is yours to use or properly licensed, and that the business complies with applicable Pakistani law. You provide reasonable access to accounts and one named approver.',
+    ],
+  },
+  {
+    id: 'confidentiality',
+    heading: '9 · Confidentiality',
+    body: [
+      'Business information shared during a project is treated as confidential and is not disclosed to third parties, except where needed to deliver the work (for example, a hosting provider) or where required by law.',
+      'TRL may describe a project in general terms publicly unless you request otherwise in writing.',
+    ],
+  },
+  {
+    id: 'third',
+    heading: '10 · Third-party services and costs',
+    body: [
+      'Any known third-party costs relevant to the agreed work are disclosed in the proposal or separately before commitment. No third-party service or additional charge is authorised on your behalf without your approval.',
+      'Platforms such as hosting, WhatsApp, email or payment providers set their own availability, pricing and policies. TRL is not liable for outages, policy changes or account actions taken by those providers.',
+    ],
+  },
+  {
+    id: 'liability',
+    heading: '11 · Limitation of liability',
+    body: [
+      'TRL provides professional services with reasonable care and skill, but does not guarantee specific commercial outcomes such as revenue, ranking or conversion rates. TRL’s total liability for any claim is limited to the amount paid for the specific engagement, except where the law does not allow such a limit.',
+    ],
+  },
+  {
+    id: 'cancel',
+    heading: '12 · Cancellation and refunds',
+    body: [
+      'Cancellation, any refund and the treatment of work completed are set out in the approved proposal before work begins. No fixed deposit or refund assumption applies unless it is stated and agreed in writing.',
+      'If TRL cannot complete an agreed scope, the remedy or refund is handled as stated in the proposal and applicable law.',
+    ],
+  },
+  {
+    id: 'law',
+    heading: '13 · Governing law',
+    body: [
+      'These terms are governed by the laws of Pakistan, and disputes fall under the jurisdiction of the courts of Rawalpindi, Punjab.',
+    ],
+  },
+  {
+    id: 'changes',
+    heading: '14 · Changes',
+    body: [
+      `These terms may be updated as the services change. The version in force for a project is the one supplied with its written scope. Last update: ${legal.updated}.`,
+    ],
+  },
+  {
+    id: 'contact',
+    heading: '15 · Contact',
+    body: [
+      `${brand.fullName} — ${brand.locationLabel}. Email <a href="mailto:${contact.email}">${contact.email}</a> · WhatsApp ${contact.phoneDisplay}.`,
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Terms of service"
+  description="The agreement behind TRL's work: services, free initial conversation, written proposals, scope, payment, timelines, revisions, ownership, confidentiality, cancellation, liability and governing law."
+  path="/terms/"
+>
+  <PageHero
+    kicker="Terms"
+    title="Terms of service."
+    lede="The agreement behind the work: scope, payment, delivery, ownership and the limits of both sides’ liability."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Terms' }]}
+    facts={[
+      ['Last updated', legal.updated],
+      ['Based in', brand.locationLabel],
+      ['Contact', contact.email],
+    ]}
+  />
+
+  <section class="section surface-chalk">
+    <div class="wrap wrap--wide">
+      <div class="legal-layout">
+        <nav class="legal-toc" aria-label="On this page" data-reveal="fade">
+          <h2>Contents</h2>
+          <ol>
+            {sections.map((s) => <li><a href={`#${s.id}`}>{s.heading}</a></li>)}
+          </ol>
+        </nav>
+
+        <div class="legal-body prose" data-reveal="fade">
+          {
+            sections.map((s) => (
+              <section id={s.id}>
+                <h2>{s.heading}</h2>
+                {s.body.map((p) => <p set:html={p} />)}
+              </section>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Questions about these <em>terms?</em>" text="Ask before you commit — the first conversation is free and carries no obligation.">
+    <a class="btn btn--lime btn--lg" href={url(links.contact)}>Contact TRL</a>
+    <a class="btn btn--ghost-light btn--lg" href={wa()} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+  </CtaBand>
+</BaseLayout>

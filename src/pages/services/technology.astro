@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceDetail from '../../components/ServiceDetail.astro';
+import { getService } from '../../data/services';
+
+const service = getService('technology');
+if (!service) throw new Error('Missing service: technology');
+---
+
+<BaseLayout
+  title={service.title.replace(/\.$/, '')}
+  description={service.lead}
+  path={`/services/technology/`}
+>
+  <ServiceDetail service={service} />
+</BaseLayout>
