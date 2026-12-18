@@ -12,7 +12,7 @@ interface Props {
   lede?: string;
   crumbs?: Crumb[];
   facts?: [string, string][];
-  figure?: { src: string; srcset?: string; alt: string; caption?: string };
+  figure?: { src: string; srcset?: string; avif?: string; alt: string; caption?: string };
 }
 
 const { kicker, title, lede, crumbs, facts, figure } = Astro.props;
@@ -36,16 +36,25 @@ const { kicker, title, lede, crumbs, facts, figure } = Astro.props;
       {
         figure ? (
           <figure class="page-hero__figure">
-            <img
-              src={figure.src}
-              srcset={figure.srcset}
-              sizes="(max-width: 960px) 100vw, 40vw"
-              width="1600"
-              height="1100"
-              alt={figure.alt}
-              fetchpriority="high"
-              decoding="async"
-            />
+            <picture>
+              {figure.avif && (
+                <source
+                  type="image/avif"
+                  srcset={figure.avif}
+                  sizes="(max-width: 960px) 100vw, 40vw"
+                />
+              )}
+              <img
+                src={figure.src}
+                srcset={figure.srcset}
+                sizes="(max-width: 960px) 100vw, 40vw"
+                width="1600"
+                height="1100"
+                alt={figure.alt}
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
             {figure.caption && <figcaption>{figure.caption}</figcaption>}
           </figure>
         ) : (

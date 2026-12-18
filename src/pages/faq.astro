@@ -65,7 +65,26 @@ const jsonLd = {
           </div>
         </div>
         <div data-reveal="fade">
+          <div class="faq-search">
+            <label class="visually-hidden" for="faq-filter">Filter questions</label>
+            <input
+              id="faq-filter"
+              type="search"
+              inputmode="search"
+              autocomplete="off"
+              placeholder="Filter questions — try “pricing”, “revisions”, “ownership”…"
+              data-faq-filter
+            />
+            <p class="faq-search__count" data-faq-count role="status" aria-live="polite">
+              All {faqs.length} questions shown.
+            </p>
+          </div>
           <FaqList />
+          <p class="faq-search__empty" data-faq-empty hidden>
+            No questions match that. Ask it directly instead —
+            <a href={wa()} target="_blank" rel="noopener noreferrer">WhatsApp is the fastest way</a>,
+            or <a href={mail()}>email TRL</a>.
+          </p>
         </div>
       </div>
     </div>
