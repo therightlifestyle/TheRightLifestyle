@@ -10,8 +10,12 @@ interface EnquiryFields {
   name: string;
   business: string;
   email: string;
+  phone: string;
   interest: string;
   message: string;
+  timeline: string;
+  budget: string;
+  consent: boolean;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -97,8 +101,12 @@ export function initEnquiry(): void {
       name: String(data.get('name') ?? '').trim(),
       business: String(data.get('business') ?? '').trim(),
       email: String(data.get('email') ?? '').trim(),
+      phone: String(data.get('phone') ?? '').trim(),
       interest: String(data.get('interest') ?? '').trim(),
       message: String(data.get('message') ?? '').trim(),
+      timeline: String(data.get('timeline') ?? '').trim(),
+      budget: String(data.get('budget') ?? '').trim(),
+      consent: String(data.get('consent') ?? '') === 'yes',
     };
 
     let ok = true;
@@ -119,6 +127,13 @@ export function initEnquiry(): void {
       clearError('enq-email');
     }
 
+    if (!fields.consent) {
+      setError('enq-consent', 'Please tick the box so we know we may use this message to reply to you.');
+      ok = false;
+    } else {
+      clearError('enq-consent');
+    }
+
     if (!ok) {
       form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
       return null;
@@ -133,7 +148,10 @@ export function initEnquiry(): void {
       `Name: ${f.name}`,
       f.business ? `Business / project: ${f.business}` : '',
       f.email ? `Reply to (email): ${f.email}` : '',
+      f.phone ? `WhatsApp / phone: ${f.phone}` : '',
       `Area of interest: ${f.interest}`,
+      f.timeline ? `Desired timeline: ${f.timeline}` : '',
+      f.budget ? `Budget range: ${f.budget}` : '',
       '',
       'What I am trying to do:',
       f.message,

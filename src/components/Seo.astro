@@ -1,12 +1,11 @@
 ---
 /**
  * SEO component — unique titles, canonical, Open Graph, Twitter, JSON-LD.
- * One source of truth for metadata. Person/founder structured data is
- * emitted only when verified founder data exists in `siteContent.ts`.
+ * One source of truth for metadata. Brand-led: no Person/founder
+ * structured data is emitted.
  */
 import { canonical } from '../utils/url';
 import { brand } from '../data/brand';
-import { founder, hasFounder } from '../data/siteContent';
 
 interface Props {
   title: string;
@@ -66,20 +65,6 @@ const defaultLd = {
     },
   ],
 };
-
-if (hasFounder && founder.name) {
-  const graph = defaultLd['@graph'] as unknown[];
-  const org = graph[0] as Record<string, unknown>;
-  org.founder = { '@id': `${canonical('')}#founder` };
-  graph.push({
-    '@type': 'Person',
-    '@id': `${canonical('')}#founder`,
-    name: founder.name,
-    jobTitle: founder.role,
-    url: canonical('/about/'),
-    ...(founder.photo ? { image: canonical(founder.photo) } : {}),
-  });
-}
 
 const ld = jsonLd ?? defaultLd;
 ---

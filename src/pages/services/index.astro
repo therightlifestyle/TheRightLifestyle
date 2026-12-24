@@ -19,30 +19,25 @@ const legend = [
     title: 'By request',
     text: 'Real capability, accepted case by case depending on fit, timing and the size of the brief. Ask before assuming.',
   },
-  {
-    kind: 'dev' as const,
-    title: 'In development',
-    text: 'Not for sale. Announced so the direction is clear — never presented as something you can buy today.',
-  },
 ];
 ---
 
 <BaseLayout
   title="Services"
-  description="TRL's four areas of work — Business, Creative, Technology and Ventures — each with clear deliverables, honest availability labels and a simple way to start. Free first conversation."
+  description="TRL's four service pillars — Business & Idea Development, Digital Presence & Creative, Content & Visibility, and AI & Technology — each with clear deliverables, honest availability labels and a simple way to start. Free first conversation."
   path="/services/"
 >
   <PageHero
     kicker="Services"
     title="What TRL does — grouped, explained, honestly labelled."
-    lede="Four areas of work. Inside each one every service says what it is, who it helps, what you receive and how to start."
+    lede="Four service pillars. Inside each one: what it is, who it helps, what you receive and how to start."
     crumbs={[{ label: 'Home', href: '/' }, { label: 'Services' }]}
     figure={{
       src: '/TheRightLifestyle/images/art-technology-1600.webp',
       srcset: '/TheRightLifestyle/images/art-technology-800.webp 800w, /TheRightLifestyle/images/art-technology-1600.webp 1600w',
       avif: '/TheRightLifestyle/images/art-technology-800.avif 800w, /TheRightLifestyle/images/art-technology-1600.avif 1600w',
       alt: 'Brushed steel and dark glass meeting at precise angles, lit by a thin electric blue edge light.',
-      caption: 'Available now · by request · in development',
+      caption: 'Four service pillars · honest availability labels',
     }}
   >
     <Fragment slot="actions">
@@ -55,10 +50,9 @@ const legend = [
       <div class="actions" style="margin-top:1.25rem">
         <Tag kind="live" />
         <Tag kind="request" />
-        <Tag kind="dev" />
       </div>
       <p class="small" style="color:var(--text-on-dark-mute)">
-        Every service on this site carries one of three labels, so nothing is presented as
+        Every service on this site carries an honest availability label, so nothing is presented as
         purchasable before it can be delivered.
       </p>
     </Fragment>
@@ -69,10 +63,10 @@ const legend = [
     <div class="wrap wrap--wide">
       <SectionHead
         num="01"
-        title="Start with the area that matches your problem."
-        lede="Each area opens into a full page: the problem it solves, possible scope, deliverables, timeline and process."
+        title="Start with the pillar that matches your problem."
+        lede="Each pillar opens into a full page: the problem it solves, possible scope, deliverables, timeline and process."
       >
-        <Fragment slot="kicker">The four areas</Fragment>
+        <Fragment slot="kicker">The four pillars</Fragment>
       </SectionHead>
 
       <div class="grid grid--4">
@@ -101,7 +95,7 @@ const legend = [
     <div class="wrap">
       <SectionHead
         num="02"
-        title="Three statuses, no ambiguity."
+        title="Two statuses, no ambiguity."
         lede="A service is only marked “available now” when TRL can deliver it properly, start to finish."
       >
         <Fragment slot="kicker">How the labels work</Fragment>

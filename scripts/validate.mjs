@@ -149,7 +149,8 @@ else {
       (p) =>
         !p.isStub &&
         !p.path.includes('404') &&
-        !p.path.includes('founder'),
+        !p.path.includes('founder') &&
+        !p.path.includes('services/ventures'),
     )
     .map((p) => `${SITE}/${p.path.replace(/index\.html$/, '')}`);
   for (const e of expected) {

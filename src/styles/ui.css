@@ -932,6 +932,25 @@ a.row:hover .row__arrow {
   color: var(--accent-text);
 }
 
+.field--check label {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: var(--text-sm);
+  line-height: var(--leading-relaxed);
+}
+
+.field--check input {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  margin-top: 0.2rem;
+  flex: none;
+  accent-color: var(--blue);
+}
+
 .form__status {
   font-size: var(--text-sm);
   padding: 0.9rem 1.1rem;

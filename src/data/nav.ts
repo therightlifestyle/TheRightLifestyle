@@ -6,10 +6,11 @@ export interface NavLink {
   note?: string;
 }
 
-/** Desktop primary navigation (spec: logo · explore · services · work · about · contact). */
+/** Desktop primary navigation: logo · services · how it works · work · about · contact. */
 export const primaryNav: NavLink[] = [
   { label: 'Services', href: links.services },
-  { label: 'Work', href: links.work },
+  { label: 'How It Works', href: links.process },
+  { label: 'Our Work', href: links.work },
   { label: 'About', href: links.about },
   { label: 'Contact', href: links.contact },
 ];
@@ -18,8 +19,8 @@ export const primaryNav: NavLink[] = [
 export const overlayNav = {
   explore: [
     { label: 'Services', href: links.services, note: 'Four areas of work' },
-    { label: 'Selected work', href: links.work, note: 'Live · demonstration · template' },
-    { label: 'How we work', href: links.process, note: 'First message to handover' },
+    { label: 'Our Work — TRL Lab', href: links.work, note: 'Live · concepts · prototype' },
+    { label: 'How It Works', href: links.process, note: 'Discover to delivery' },
     { label: 'Pricing', href: links.pricing, note: 'Free conversation, written proposals' },
     { label: 'About TRL', href: links.about, note: 'The brand and its philosophy' },
     { label: 'Who we help', href: links.whoWeHelp, note: 'Situations we are useful in' },
@@ -27,10 +28,10 @@ export const overlayNav = {
     { label: 'Contact', href: links.contact, note: 'Start a free conversation' },
   ] as NavLink[],
   services: [
-    { label: 'Business', href: links.business },
-    { label: 'Creative', href: links.creative },
-    { label: 'Technology', href: links.technology },
-    { label: 'Ventures', href: links.ventures },
+    { label: 'Business & Idea Development', href: links.business },
+    { label: 'Digital Presence & Creative', href: links.creative },
+    { label: 'Content & Visibility', href: links.content },
+    { label: 'AI & Technology', href: links.technology },
   ] as NavLink[],
 };
 
@@ -38,7 +39,7 @@ export const overlayNav = {
 export const footerNav = {
   work: [
     { label: 'Services', href: links.services },
-    { label: 'Selected work', href: links.work },
+    { label: 'Our Work', href: links.work },
     { label: 'How we work', href: links.process },
     { label: 'Pricing', href: links.pricing },
   ] as NavLink[],
@@ -49,10 +50,10 @@ export const footerNav = {
     { label: 'Contact', href: links.contact },
   ] as NavLink[],
   areas: [
-    { label: 'Business', href: links.business },
-    { label: 'Creative', href: links.creative },
-    { label: 'Technology', href: links.technology },
-    { label: 'Ventures', href: links.ventures },
+    { label: 'Business & Idea Development', href: links.business },
+    { label: 'Digital Presence & Creative', href: links.creative },
+    { label: 'Content & Visibility', href: links.content },
+    { label: 'AI & Technology', href: links.technology },
   ] as NavLink[],
   legal: [
     { label: 'Privacy', href: links.privacy },

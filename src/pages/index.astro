@@ -2,13 +2,15 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroHome from '../components/HeroHome.astro';
 import Ecosystem from '../components/Ecosystem.astro';
+import FaqList from '../components/FaqList.astro';
 import SectionHead from '../components/SectionHead.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Tag from '../components/Tag.astro';
 import { brand, links, contact, wa, mail } from '../data/brand';
 import { capabilityRows } from '../data/services';
 import { projects } from '../data/projects';
-import { principles, audiences, journeyShort } from '../data/process';
+import { principles, audiences, approachStages } from '../data/process';
+import { faqs } from '../data/faqs';
 
 import { url } from '../utils/url';
 import { pricingFacts } from '../data/brand';
@@ -40,7 +42,7 @@ import { pricingFacts } from '../data/brand';
           </p>
           <div class="actions mt-s">
             <a class="linkarrow" href={url(links.about)}>About the brand <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="linkarrow" href={url(links.process)}>How we work <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="linkarrow" href={url(links.process)}>How It Works <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -48,7 +50,7 @@ import { pricingFacts } from '../data/brand';
       <div class="stats mt-l" data-reveal="fade" style="margin-top:clamp(2.5rem,5vw,4rem)">
         <div class="stat"><b>Free</b><span>Initial discussion</span></div>
         <div class="stat"><b>Written</b><span>Scope & fixed price</span></div>
-        <div class="stat"><b>Four</b><span>Connected disciplines</span></div>
+        <div class="stat"><b>Four</b><span>Service pillars</span></div>
         <div class="stat"><b>Zero</b><span>Tracking scripts</span></div>
       </div>
     </div>
@@ -61,12 +63,12 @@ import { pricingFacts } from '../data/brand';
         <div>
           <p class="kicker"><span class="section-num">02</span> The TRL ecosystem / 01—04</p>
           <h2 class="section-head__title section-head__title--wide" id="eco-title">
-            Four disciplines. One standard of execution.
+            Four service pillars. One standard of execution.
           </h2>
         </div>
         <p class="section-head__lede">
-          A connected system of ideas and execution. Each area is labelled honestly: what is
-          available now, what we take on by request, and what is still being built.
+          Four pillars covering the journey from idea to working system. Each is labelled
+          honestly: what is available now, and what we take on by request.
         </p>
       </header>
 
@@ -107,18 +109,18 @@ import { pricingFacts } from '../data/brand';
     </div>
   </section>
 
-  <!-- 07 · Selected work -->
+  <!-- 04 · TRL Lab preview -->
   <section class="section surface-sunken" aria-labelledby="work-title">
     <div class="wrap wrap--wide">
       <SectionHead
         num="04"
-        title="Small portfolio. Honest labels."
-        lede="We are early. Everything shown here is real, a demonstration, or a template — and each one says which."
+        title="TRL Lab — small portfolio. Honest labels."
+        lede="One live reference build, concept demonstrations and a clearly labelled AI prototype — every entry says exactly what it is."
       >
-        <Fragment slot="kicker">Selected work</Fragment>
+        <Fragment slot="kicker">TRL Lab</Fragment>
       </SectionHead>
 
-      <div class="grid grid--3">
+      <div class="grid grid--2">
         {
           projects.map((p) => (
             <a class="card" href={`${url(links.work)}#${p.id}`} data-reveal>
@@ -171,43 +173,67 @@ import { pricingFacts } from '../data/brand';
     </div>
   </section>
 
-  <!-- 09 · Method -->
-  <section class="section surface-stone" aria-labelledby="method-title">
+  <!-- 06 · Approach & how engagement works -->
+  <section class="section surface-stone" aria-label="Our approach and how engagement works">
     <div class="wrap">
       <SectionHead
         num="06"
-        title="A connected execution journey."
-        lede="From first conversation to handover — scope and price agreed in writing before any work begins."
+        title="Discover to deliver — with agreement at every step."
+        lede="Four stages, one rule: scope, deliverables, timeline and fixed price are agreed in writing before work begins."
       >
-        <Fragment slot="kicker">The method</Fragment>
+        <Fragment slot="kicker">Our approach</Fragment>
       </SectionHead>
 
-      <div class="journey" data-reveal="fade">
+      <div class="grid grid--4">
         {
-          journeyShort.map((step, i) => (
-            <div class="journey__item">
-              <span class="journey__num">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{step.title}</h3>
+          approachStages.map((step, i) => (
+            <div class="card" data-reveal>
+              <span class="card__num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="card__title" style="font-size:var(--text-lg)">{step.title}</h3>
               <p>{step.text}</p>
             </div>
           ))
         }
       </div>
 
+      <p class="small" data-reveal="fade" style="margin-top:1.5rem; letter-spacing:0.08em; text-transform:uppercase">
+        How engagement works: Conversation → Requirements → Proposal → Approval → Execution → Handover
+      </p>
+
       <div class="actions mt-l" data-reveal="fade">
-        <a class="btn btn--ghost" href={url(links.process)}>How we work <span class="btn__arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href={url(links.process)}>How It Works <span class="btn__arrow" aria-hidden="true">→</span></a>
         <a class="btn btn--ghost" href={url(links.pricing)}>Pricing</a>
       </div>
     </div>
   </section>
 
-  <!-- 07 · Brand philosophy, principles & ventures (merged) -->
-  <section class="section surface-dark" aria-label="Brand philosophy, principles and ventures">
+  <!-- 07 · FAQ preview -->
+  <section class="section surface-chalk" aria-label="Frequently asked questions">
     <div class="wrap">
       <SectionHead
         num="07"
+        title="Questions, answered straight."
+        lede="The short answers visitors ask for most. The full list covers pricing, timelines, ownership and more."
+      >
+        <Fragment slot="kicker">FAQ</Fragment>
+      </SectionHead>
+
+      <FaqList items={faqs.slice(0, 3)} />
+
+      <div class="actions mt-l" data-reveal="fade">
+        <a class="btn btn--ghost" href={url(links.faq)}>All questions &amp; answers <span class="btn__arrow" aria-hidden="true">→</span></a>
+        <a class="linkarrow" href={url(links.contact)}>Start a free conversation <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · Brand philosophy, principles & execution first (merged) -->
+  <section class="section surface-dark" aria-label="Brand philosophy, principles and execution first">
+    <div class="wrap">
+      <SectionHead
+        num="08"
         title="Trust, quality and responsibility."
-        lede="The philosophy and principles behind every engagement — including this website."
+        lede="Why TRL exists and how it works: practical execution, clear communication and useful solutions — applied to every engagement, including this website."
       >
         <Fragment slot="kicker">Brand philosophy</Fragment>
       </SectionHead>
@@ -248,14 +274,14 @@ import { pricingFacts } from '../data/brand';
       </div>
 
       <div class="brand-merged__ventures" data-reveal="fade">
-        <Tag kind="dev" label="Ventures · in development" />
+        <Tag kind="dev" label="Execution first" />
         <p>
-          Future products, honestly labelled: templates & starter systems, small business tools,
-          guides & knowledge, and longer-horizon platforms. Nothing is for sale yet — no prices,
-          no dates, no waiting list. Only the direction.
+          TRL builds services, demonstrations and a working customer journey before expanding
+          into products, apps or other ventures. Templates, small tools and guides are a
+          longer-term direction — nothing there is for sale yet.
         </p>
-        <a class="linkarrow linkarrow--light" href={url(links.ventures)}>
-          See what is in development <span class="arrow" aria-hidden="true">→</span>
+        <a class="linkarrow linkarrow--light" href={url(links.services)}>
+          See the four service pillars <span class="arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </div>
@@ -263,7 +289,7 @@ import { pricingFacts } from '../data/brand';
 
   <!-- 12 · Contact conversion -->
   <CtaBand
-    title="Start with a <em>conversation.</em>"
+    title="Your next step starts with an <em>idea.</em>"
     text={`${pricingFacts.freeDiscussion} ${pricingFacts.proposalPromise}`}
   >
     <a class="btn btn--lime btn--lg magnetic" href={url(links.contact)}>

@@ -40,7 +40,15 @@ export const journey: Step[] = [
   },
 ];
 
-/** Condensed six-step version for the homepage journey strip. */
+/** Four-stage approach for the homepage: Discover → Plan → Create → Deliver. */
+export const approachStages: { title: string; text: string }[] = [
+  { title: 'Discover', text: 'We understand the idea, the audience and the constraints — and say honestly if there is no fit.' },
+  { title: 'Plan', text: 'Scope, deliverables, timeline and fixed price agreed in writing before work begins.' },
+  { title: 'Create', text: 'The work is built in visible stages — design, content and systems tested as they appear.' },
+  { title: 'Deliver', text: 'Handover with files, access and a walkthrough, plus any support agreed in the proposal.' },
+];
+
+/** Condensed six-step engagement sequence for the homepage. */
 export const journeyShort: { title: string; text: string }[] = [
   { title: 'Conversation', text: 'A free first discussion about the situation.' },
   { title: 'Requirements', text: 'The problem, constraints and outcome defined.' },
@@ -92,7 +100,7 @@ export const audiences: { title: string; text: string; href: string }[] = [
   {
     title: 'New entrepreneurs',
     text: 'You are launching and need the fundamentals: positioning, identity, a landing page, an enquiry flow.',
-    href: '/services/creative/',
+    href: '/services/business/',
   },
   {
     title: 'Local businesses',
@@ -107,7 +115,7 @@ export const audiences: { title: string; text: string; href: string }[] = [
   {
     title: 'Creators and studios',
     text: 'You need a portfolio that shows the work properly and a way for people to enquire without a phone call.',
-    href: '/services/creative/',
+    href: '/services/content/',
   },
   {
     title: 'Small teams',

@@ -8,15 +8,15 @@ export const faqs: Faq[] = [
   {
     q: 'What exactly does TRL do?',
     a: [
-      'TRL works across business, creative and technology: guidance and strategy, brand identity and design, websites, automation, AI and internal systems. Digital products are in development.',
+      'TRL works across four pillars: Business & Idea Development, Digital Presence & Creative (websites, identity and design), Content & Visibility, and AI & Technology (assistants, automation and systems). Future products are a longer-term direction, not services for sale today.',
       'We start by understanding the situation. The right scope and price depend on your requirements.',
     ],
   },
   {
     q: 'Which services are available right now?',
     a: [
-      'Technology work — websites, automation, AI and systems — is available now, limited to what can genuinely be delivered end to end.',
-      'Business and creative work is accepted by request, case by case, depending on fit and timing. Ventures are in development and are not for sale. Every service page carries its honest label.',
+      'Websites and landing pages (Digital Presence & Creative), plus AI & technology work — assistants, automation and systems — are available now, limited to what can genuinely be delivered end to end.',
+      'Business & Idea Development, Content & Visibility, and identity projects are accepted by request, case by case, depending on fit and timing. Every service page carries its honest label, including where a pillar is mixed.',
     ],
   },
   {
@@ -82,14 +82,14 @@ export const faqs: Faq[] = [
   {
     q: 'Does the enquiry form store my information?',
     a: [
-      'No. The form does not send anything to a server. It assembles your message in the browser and opens WhatsApp or your email app with the text ready to send.',
+      'No. The form does not send anything to a server. It validates your answers in the browser (phone, timeline and budget are optional), assembles your message, and opens WhatsApp or your email app with the text ready for you to press send.',
       'Nothing is saved on this website, and no analytics or advertising scripts run here. The privacy page explains it in full.',
     ],
   },
   {
-    q: 'Can you guarantee rankings or sales?',
+    q: 'Can you guarantee rankings, followers or sales?',
     a: [
-      'No. TRL can agree the work, deliverables and timeline, but cannot guarantee commercial outcomes such as revenue, search rankings or conversion rates. Anyone who promises those is guessing.',
+      'No. TRL can agree the work, deliverables and timeline, but cannot guarantee commercial outcomes such as revenue, search rankings, followers, views or conversion rates. Anyone who promises those is guessing.',
     ],
   },
   {

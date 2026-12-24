@@ -72,6 +72,10 @@ test.describe('enquiry form v2', () => {
     const email = page.locator('#enq-email');
     await expect(email).toBeVisible();
     await expect(email).toHaveAttribute('autocomplete', 'email');
+    await expect(page.locator('#enq-phone')).toBeVisible();
+    await expect(page.locator('#enq-timeline')).toBeVisible();
+    await expect(page.locator('#enq-budget')).toBeVisible();
+    await expect(page.locator('#enq-consent')).toBeVisible();
 
     // Honeypot: present for scripts, clipped to nothing and unfocusable for people.
     const hp = page.locator('#enq-company');
@@ -91,6 +95,7 @@ test.describe('enquiry form v2', () => {
     await page.selectOption('#enq-interest', { index: 1 });
     await page.fill('#enq-message', 'Checking the error path.');
     await page.fill('#enq-email', 'not-an-email');
+    await page.check('#enq-consent');
 
     await page.evaluate(() => {
       (window as unknown as { __opens: string[] }).__opens = [];
@@ -119,6 +124,8 @@ test.describe('enquiry form v2', () => {
     await page.selectOption('#enq-interest', { index: 1 });
     await page.fill('#enq-message', 'Please copy this message verbatim.');
     await page.fill('#enq-email', 'copy@example.com');
+    await page.fill('#enq-phone', '0311 7654321');
+    await page.check('#enq-consent');
 
     await page.locator('[data-copy-message]').click();
     await expect(page.locator('[data-copy-status]')).toContainText(/copied/i);
@@ -126,6 +133,7 @@ test.describe('enquiry form v2', () => {
     const text = await page.evaluate(() => navigator.clipboard.readText());
     expect(text).toContain('Copy Tester');
     expect(text).toContain('copy@example.com');
+    expect(text).toContain('0311 7654321');
     expect(text).toContain('Please copy this message verbatim.');
   });
 });

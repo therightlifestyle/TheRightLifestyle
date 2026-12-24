@@ -1,16 +1,44 @@
 ---
+/**
+ * The previous Ventures service page now leads to the Services index:
+ * TRL presents four service pillars (Business & Idea Development,
+ * Digital Presence & Creative, Content & Visibility, AI & Technology).
+ * Old links keep working instead of landing on a 404.
+ */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ServiceDetail from '../../components/ServiceDetail.astro';
-import { getService } from '../../data/services';
+import { url } from '../../utils/url';
 
-const service = getService('ventures');
-if (!service) throw new Error('Missing service: ventures');
+const target = url('/services/');
 ---
 
 <BaseLayout
-  title={service.title.replace(/\.$/, '')}
-  description={service.lead}
-  path={`/services/ventures/`}
+  title="Services — page moved"
+  description="The Ventures page has moved into the four TRL service pillars on the Services page: Business & Idea Development, Digital Presence & Creative, Content & Visibility, and AI & Technology."
+  path="/services/ventures/"
+  noindex={true}
 >
-  <ServiceDetail service={service} />
+  <section class="surface-dark notfound">
+    <div class="wrap wrap--wide">
+      <p class="kicker" style="color:var(--silver)"><span class="section-num">Moved</span> Services</p>
+      <h1 style="font-size:var(--text-3xl); max-width:20ch; margin-top:1.5rem">
+        This page is now part of the four service pillars.
+      </h1>
+      <p>
+        TRL’s work is now presented as Business &amp; Idea Development, Digital Presence &amp;
+        Creative, Content &amp; Visibility, and AI &amp; Technology.
+      </p>
+      <div class="actions mt-l">
+        <a class="btn btn--lime btn--lg magnetic" href={target}>
+          Go to Services <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn--ghost-light btn--lg" href={url('/')}>Back to home</a>
+      </div>
+      <script is:inline set:html={`location.replace(${JSON.stringify(target)} + location.search);`} />
+      <noscript>
+        <p class="small" style="margin-top:1.5rem">
+          If you are not redirected automatically, <a href={target}>open Services</a>.
+        </p>
+      </noscript>
+    </div>
+  </section>
 </BaseLayout>

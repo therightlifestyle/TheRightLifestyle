@@ -155,6 +155,16 @@
   gap: 0.9rem;
 }
 
+.site-header .site-header__cta {
+  display: none;
+}
+
+@media (min-width: 940px) {
+  .site-header .site-header__cta {
+    display: inline-flex;
+  }
+}
+
 /* Explore / menu toggle */
 .nav-toggle {
   display: inline-flex;

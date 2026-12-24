@@ -24,7 +24,7 @@ const map = {
   'services-business.html': '/services/business/',
   'services-creative.html': '/services/creative/',
   'services-technology.html': '/services/technology/',
-  'services-ventures.html': '/services/ventures/',
+  'services-ventures.html': '/services/',
   'terms.html': '/terms/',
   'who-we-help.html': '/who-we-help/',
 };

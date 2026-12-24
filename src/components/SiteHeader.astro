@@ -34,6 +34,9 @@ const isCurrent = (href: string) => {
     </nav>
 
     <div class="site-header__actions">
+      <a class="btn btn--lime btn--sm site-header__cta" href={url(links.contact)}>
+        Start a Project
+      </a>
       <button
         type="button"
         class="nav-toggle"
@@ -90,7 +93,7 @@ const isCurrent = (href: string) => {
         </div>
 
         <div class="stagger nav-overlay__card">
-          <h2>The four areas</h2>
+          <h2>The four service pillars</h2>
           <div class="nav-overlay__links">
             {
               overlayNav.services.map((item) => (

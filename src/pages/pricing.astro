@@ -4,8 +4,6 @@ import PageHero from '../components/PageHero.astro';
 import SectionHead from '../components/SectionHead.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Tag from '../components/Tag.astro';
-import PriceGuideSection from '../components/PriceGuideSection.astro';
-import { hasPriceGuide } from '../data/siteContent';
 import { links, wa, mail, pricingFacts } from '../data/brand';
 import { url } from '../utils/url';
 
@@ -18,8 +16,6 @@ const proposalFacts: [string, string][] = [
   ['Exclusions & third-party costs', 'Listed clearly and approved before any commitment'],
 ];
 
-const proposalNum = hasPriceGuide ? '04' : '03';
-const controlNum = hasPriceGuide ? '05' : '04';
 ---
 
 <BaseLayout
@@ -132,7 +128,7 @@ const controlNum = hasPriceGuide ? '05' : '04';
     <div class="wrap wrap--wide">
       <div class="split split--wide-left">
         <div class="stack" data-reveal>
-          <p class="kicker"><span class="section-num">{proposalNum}</span> Your tailored proposal</p>
+          <p class="kicker"><span class="section-num">03</span> Your tailored proposal</p>
           <h2 class="section-head__title" id="proposal-title" style="font-size:var(--text-3xl)">
             Clear scope. Agreed price. No surprises.
           </h2>
@@ -166,13 +162,11 @@ const controlNum = hasPriceGuide ? '05' : '04';
     </div>
   </section>
 
-  <PriceGuideSection num="03" />
-
   <!-- Before anything starts -->
   <section class="section surface-dark" aria-labelledby="control-title">
     <div class="wrap">
       <SectionHead
-        num={controlNum}
+        num="04"
         title="You stay in control of the decision."
         lede="Nothing moves without your written approval."
       >
@@ -196,7 +190,7 @@ const controlNum = hasPriceGuide ? '05' : '04';
           <span class="card__num">03</span>
           <h3 class="card__title">Keep scope clear</h3>
           <p>If a new request or outside cost comes up, it is discussed and agreed separately before proceeding.</p>
-          <span class="card__foot"><span>How we work</span></span>
+          <span class="card__foot"><span>How It Works</span></span>
         </div>
       </div>
 

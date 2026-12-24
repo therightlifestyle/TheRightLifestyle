@@ -6,14 +6,8 @@ import CtaBand from '../components/CtaBand.astro';
 import Art from '../components/Art.astro';
 import { brand, links } from '../data/brand';
 import { services } from '../data/services';
-import FounderSection from '../components/FounderSection.astro';
-import { hasFounder } from '../data/siteContent';
 import { url } from '../utils/url';
 
-const philosophyNum = hasFounder ? '05' : '04';
-const standardsNum = hasFounder ? '06' : '05';
-const areasNum = hasFounder ? '07' : '06';
-const visionNum = hasFounder ? '08' : '07';
 ---
 
 <BaseLayout
@@ -42,7 +36,7 @@ const visionNum = hasFounder ? '08' : '07';
     </Fragment>
     <Fragment slot="aside">
       <div class="actions" style="margin-top:1.25rem">
-        <span class="tag tag--live">Founder-led</span>
+        <span class="tag tag--live">Brand-led</span>
         <span class="tag tag--request">Remote-first</span>
       </div>
       <p class="small" style="color:var(--text-on-dark-mute)">
@@ -138,14 +132,14 @@ const visionNum = hasFounder ? '08' : '07';
             to work that a machine should be doing.
           </p>
           <div class="actions mt-s">
-            <a class="linkarrow" href={url(links.services)}>See the four areas <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="linkarrow" href={url(links.services)}>See the four service pillars <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
         <div data-reveal="right">
           <dl class="facts">
             <div class="fact"><dt>Brand</dt><dd>TRL — The Right Lifestyle</dd></div>
             <div class="fact"><dt>Base</dt><dd>{brand.locationLabel}</dd></div>
-            <div class="fact"><dt>Working model</dt><dd>Founder-led, remote-first, written scope</dd></div>
+            <div class="fact"><dt>Working model</dt><dd>Brand-led, remote-first, written scope</dd></div>
             <div class="fact"><dt>Languages</dt><dd>{brand.languages}</dd></div>
             <div class="fact"><dt>Status</dt><dd>Accepting a limited number of projects</dd></div>
           </dl>
@@ -153,8 +147,6 @@ const visionNum = hasFounder ? '08' : '07';
       </div>
     </div>
   </section>
-
-  <FounderSection num="04" />
 
   <!-- Philosophy -->
   <section class="section surface-dark" aria-labelledby="phil-title">
@@ -167,7 +159,7 @@ const visionNum = hasFounder ? '08' : '07';
           />
         </div>
         <div class="stack" data-reveal>
-          <p class="kicker" style="color:var(--silver)"><span class="section-num">{philosophyNum}</span> Philosophy</p>
+          <p class="kicker" style="color:var(--silver)"><span class="section-num">04</span> Philosophy</p>
           <blockquote class="quote" style="margin-top:0.75rem">
             <span class="quote__mark" aria-hidden="true">“</span>{brand.philosophy}<span class="quote__mark" aria-hidden="true">”</span>
           </blockquote>
@@ -189,7 +181,7 @@ const visionNum = hasFounder ? '08' : '07';
   <section class="section surface-stone" aria-labelledby="standards-title">
     <div class="wrap">
       <SectionHead
-        num={standardsNum}
+        num="05"
         title="How the work is actually done."
         lede="Four standards that hold across every engagement."
       >
@@ -225,8 +217,8 @@ const visionNum = hasFounder ? '08' : '07';
   <section class="section surface-chalk" aria-labelledby="areas-title">
     <div class="wrap">
       <SectionHead
-        num={areasNum}
-        title="The four areas, honestly labelled."
+        num="06"
+        title="The four service pillars, honestly labelled."
         lede="TRL communicates the overall vision without suggesting that every future idea, service or product is already operational."
       >
         <Fragment slot="kicker">The areas</Fragment>
@@ -252,7 +244,7 @@ const visionNum = hasFounder ? '08' : '07';
     <div class="wrap wrap--wide">
       <div class="split split--visual">
         <div class="stack" data-reveal>
-          <p class="kicker" style="color:var(--silver)"><span class="section-num">{visionNum}</span> Long-term vision</p>
+          <p class="kicker" style="color:var(--silver)"><span class="section-num">07</span> Long-term vision</p>
           <h2 class="section-head__title" id="vision-title" style="font-size:var(--text-3xl)">From services to products.</h2>
           <p class="body-lg">
             TRL is deliberately starting as a service brand. Client work funds the next stage:
@@ -264,7 +256,7 @@ const visionNum = hasFounder ? '08' : '07';
             pretends to be further along than it is.
           </p>
           <div class="actions mt-s">
-            <a class="linkarrow linkarrow--light" href={url(links.ventures)}>See what is in development <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="linkarrow linkarrow--light" href={url(links.services)}>See the four service pillars <span class="arrow" aria-hidden="true">→</span></a>
           </div>
         </div>
         <div data-reveal="right">

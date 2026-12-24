@@ -5,7 +5,7 @@ export const ROUTES = [
   '/TheRightLifestyle/services/business/',
   '/TheRightLifestyle/services/creative/',
   '/TheRightLifestyle/services/technology/',
-  '/TheRightLifestyle/services/ventures/',
+  '/TheRightLifestyle/services/content/',
   '/TheRightLifestyle/work/',
   '/TheRightLifestyle/process/',
   '/TheRightLifestyle/pricing/',
@@ -17,4 +17,4 @@ export const ROUTES = [
   '/TheRightLifestyle/terms/',
 ] as const;
 
-export const ALL_PATHS = [...ROUTES, '/TheRightLifestyle/founder/', '/TheRightLifestyle/404.html'];
+export const ALL_PATHS = [...ROUTES, '/TheRightLifestyle/founder/', '/TheRightLifestyle/services/ventures/', '/TheRightLifestyle/404.html'];

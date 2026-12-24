@@ -37,7 +37,7 @@ Coverage:
 - **Routes** — every page returns 200, one `h1`, unique title/description/canonical,
   no console errors, no horizontal overflow; legacy `.html` redirects and the
   custom 404 behave.
-- **Accessibility** — axe (WCAG 2.0/2.1 A + AA) on all 15 routes, plus
+- **Accessibility** — axe (WCAG 2.0/2.1 A + AA) on all 16 routes, plus
   reduced-motion behaviour.
 - **Interactions** — FAQ accordion (mouse + keyboard), ecosystem tabs
   (arrow keys / stacked on mobile), overlay navigation (focus trap, Escape),
@@ -55,11 +55,11 @@ requests crept in.
 
 ```
 src/
-  pages/        15 routes + 404 + founder redirect to About
+  pages/        16 routes (incl. Content pillar) + 404 + founder/ventures redirects
   components/   Logo, Seo, SiteHeader/Footer, HeroHome, Ecosystem, Art, …
   styles/       tokens → base → layout → chrome → ui → sections → motion
   data/         brand facts, nav, services, projects, FAQs, process,
-                siteContent (verified founder / prices / testimonials)
+                siteContent (testimonials only — brand-led, no founder profile)
   scripts/      navigation, motion, faq, ecosystem, enquiry (vanilla JS)
 public/         robots.txt, security.txt, manifest, favicon, images/,
                 legacy .html redirect stubs
@@ -81,15 +81,16 @@ assets-src/     source artwork for scripts/make-assets.mjs
 
 ## Content rules
 
-- Honest availability labels only: **Available now** (Technology),
-  **By request** (Business, Creative), **In development** (Ventures).
-- Verified content only, data-driven in `src/data/siteContent.ts` (founder,
-  starting-from prices, testimonials) and `src/data/projects.ts` (portfolio).
+- Honest availability labels only: **Available now** (websites, AI &
+  technology), **By request** (business, identity, content).
+- Verified content only, data-driven in `src/data/siteContent.ts`
+  (testimonials) and `src/data/projects.ts` (TRL Lab portfolio). Brand-led:
+  no founder profile or photograph.
   Missing information hides its section — nothing is invented, and no
   placeholder material is ever published (enforced by `npm run validate`).
 - No invented clients, prices, statistics or testimonials, ever.
-- Free initial conversation; written proposals; no packages. Verified
-  starting-from guidance may be published only when provided in siteContent.
+- Free initial conversation; written proposals; no packages. Future package
+  prices/deliverables may be published only when approved by the owner —
+  never invented.
 - English only for this release.
-- See `CONTENT-GUIDE.md` before adding founder, price, testimonial or
-  portfolio material, and for the future custom-domain migration checklist.
+- See `CONTENT-GUIDE.md` before adding testimonial or portfolio material, and for the future custom-domain migration checklist.

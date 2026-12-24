@@ -60,6 +60,12 @@ test.describe('routes', () => {
     expect(page.url()).toContain('/about/');
   });
 
+  test('retired ventures route redirects to Services', async ({ page }) => {
+    await page.goto('/TheRightLifestyle/services/ventures/', { waitUntil: 'networkidle' });
+    expect(page.url()).toContain('/services/');
+    expect(page.url()).not.toContain('/ventures/');
+  });
+
   test('legacy .html stubs redirect to the new routes', async ({ page }) => {
     await page.goto('/TheRightLifestyle/services.html', { waitUntil: 'networkidle' });
     expect(page.url()).toContain('/services/');

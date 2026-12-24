@@ -3,10 +3,12 @@ import { contact, links } from '../data/brand';
 import { url } from '../utils/url';
 
 /**
- * Static-site enquiry form (v2).
+ * Static-site enquiry form (v3).
  * Validates in the browser with inline, accessible errors; assembles the
- * message; opens WhatsApp or the visitor's email app. Stores nothing.
- * Never shows a fake success message. Honeypot field deters scripts.
+ * message; opens WhatsApp or the visitor's email app (or copies the message).
+ * Stores nothing and never shows a fake success message — delivery happens
+ * when the visitor presses send in their own app. Honeypot deters scripts.
+ * No backend, account or API key is required for this honest delivery path.
  */
 ---
 
@@ -31,14 +33,6 @@ import { url } from '../utils/url';
   </div>
 
   <div class="field">
-    <label for="enq-business">Business or project name</label>
-    <input id="enq-business" name="business" type="text" autocomplete="organization" />
-    <p class="field__hint" id="enq-business-hint">
-      Optional — useful if you already have a name or a site.
-    </p>
-  </div>
-
-  <div class="field">
     <label for="enq-email">Your email</label>
     <input
       id="enq-email"
@@ -55,6 +49,29 @@ import { url } from '../utils/url';
   </div>
 
   <div class="field">
+    <label for="enq-phone">WhatsApp or phone number</label>
+    <input
+      id="enq-phone"
+      name="phone"
+      type="tel"
+      inputmode="tel"
+      autocomplete="tel"
+      aria-describedby="enq-phone-hint"
+    />
+    <p class="field__hint" id="enq-phone-hint">
+      Optional — only included in your message if you add it.
+    </p>
+  </div>
+
+  <div class="field">
+    <label for="enq-business">Business or project name</label>
+    <input id="enq-business" name="business" type="text" autocomplete="organization" />
+    <p class="field__hint" id="enq-business-hint">
+      Optional — useful if you already have a name or a site.
+    </p>
+  </div>
+
+  <div class="field">
     <label for="enq-interest">What is this about? <span class="req" aria-hidden="true">*</span></label>
     <select
       id="enq-interest"
@@ -63,9 +80,10 @@ import { url } from '../utils/url';
       aria-describedby="enq-interest-error"
     >
       <option value="">Choose an area</option>
-      <option>Business — guidance, setup, strategy</option>
-      <option>Creative — identity, design, content</option>
-      <option>Technology — website, automation, AI</option>
+      <option>Business &amp; Idea Development</option>
+      <option>Digital Presence &amp; Creative — websites, identity, design</option>
+      <option>Content &amp; Visibility — content, social creative, campaigns</option>
+      <option>AI &amp; Technology — assistants, automation, systems</option>
       <option>Systems mapping or process review</option>
       <option>Something else / not sure</option>
     </select>
@@ -87,6 +105,49 @@ import { url } from '../utils/url';
     <p class="field__error" id="enq-message-error" data-error-for="enq-message" hidden></p>
   </div>
 
+  <div class="field">
+    <label for="enq-timeline">Desired timeline</label>
+    <select id="enq-timeline" name="timeline">
+      <option value="">No preference / not sure yet</option>
+      <option>As soon as possible</option>
+      <option>Within 1 month</option>
+      <option>1–3 months</option>
+      <option>3+ months / exploring</option>
+    </select>
+  </div>
+
+  <div class="field">
+    <label for="enq-budget">Budget range</label>
+    <select id="enq-budget" name="budget" aria-describedby="enq-budget-hint">
+      <option value="">Not sure yet</option>
+      <option>Small / starter budget</option>
+      <option>Moderate budget</option>
+      <option>Larger project budget</option>
+      <option>Discuss in the first conversation</option>
+    </select>
+    <p class="field__hint" id="enq-budget-hint">
+      Optional and approximate — your fixed price is always agreed in a written proposal first.
+    </p>
+  </div>
+
+  <div class="field field--check">
+    <label for="enq-consent">
+      <input
+        id="enq-consent"
+        name="consent"
+        type="checkbox"
+        value="yes"
+        required
+        aria-describedby="enq-consent-error"
+      />
+      <span>
+        I understand my message will be sent through my own WhatsApp or email app, and TRL will use
+        it only to reply to this enquiry. <span class="req" aria-hidden="true">*</span>
+      </span>
+    </label>
+    <p class="field__error" id="enq-consent-error" data-error-for="enq-consent" hidden></p>
+  </div>
+
   <!-- Honeypot: hidden from people, tempting to scripts. -->
   <div class="form__hp" aria-hidden="true">
     <label for="enq-company">Company website</label>
@@ -106,8 +167,7 @@ import { url } from '../utils/url';
     <button class="btn btn--wa" type="submit" data-send="wa">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
         ><path
-          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.31a8.21 8.21 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29Z"
-        ></path></svg>
+          d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.31a8.21 8.21 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.82c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29Z"></path></svg>
       Send on WhatsApp
     </button>
     <button class="btn btn--ghost" type="submit" data-send="mail">

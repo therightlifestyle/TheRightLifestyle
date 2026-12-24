@@ -11,7 +11,7 @@ export const brand = {
   positioning:
     'TRL is a creative and technology brand. We help people and businesses turn ideas into something real — through strategy, design, digital solutions and hands-on execution.',
   positioningShort:
-    'A creative and technology brand that brings business thinking, creative work and technology together to turn ideas into practical, working outcomes.',
+    'A creative and technology brand bringing business thinking, digital presence and creative work, content and AI technology together to turn ideas into practical, working outcomes.',
   philosophy: 'Success means more when it creates opportunities for others.',
   descriptor: 'Independent creative & technology brand',
   base: 'Rawalpindi',
@@ -56,6 +56,7 @@ export const links = {
   services: '/services/',
   business: '/services/business/',
   creative: '/services/creative/',
+  content: '/services/content/',
   technology: '/services/technology/',
   ventures: '/services/ventures/',
   work: '/work/',

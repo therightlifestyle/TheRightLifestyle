@@ -52,14 +52,14 @@ test.describe('ecosystem tabs', () => {
     await expect(page.locator('#eco-panel-business')).toBeHidden();
 
     await page.keyboard.press('End');
-    await expect(page.locator('#eco-tab-ventures')).toHaveAttribute('aria-selected', 'true');
+    await expect(page.locator('#eco-tab-technology')).toHaveAttribute('aria-selected', 'true');
   });
 
   test('mobile shows every panel stacked', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'mobile', 'mobile layout');
     await page.goto('/TheRightLifestyle/');
 
-    for (const slug of ['business', 'creative', 'technology', 'ventures']) {
+    for (const slug of ['business', 'creative', 'content', 'technology']) {
       await expect(page.locator(`#eco-panel-${slug}`)).toBeVisible();
     }
     await expect(page.locator('.eco__list')).toBeHidden();
@@ -92,8 +92,12 @@ test.describe('contact form', () => {
 
     await page.fill('#enq-name', 'Test Visitor');
     await page.fill('#enq-business', 'Sample Shop');
+    await page.fill('#enq-phone', '0300 1234567');
     await page.selectOption('#enq-interest', { index: 1 });
     await page.fill('#enq-message', 'I need a website for my shop.');
+    await page.selectOption('#enq-timeline', { label: 'Within 1 month' });
+    await page.selectOption('#enq-budget', { label: 'Not sure yet' });
+    await page.check('#enq-consent');
 
     await page.locator('button[data-send="wa"]').click();
 
@@ -102,6 +106,8 @@ test.describe('contact form', () => {
     expect(opens[0]).toContain('https://wa.me/923190091457?text=');
     expect(decodeURIComponent(opens[0]!)).toContain('Test Visitor');
     expect(decodeURIComponent(opens[0]!)).toContain('Sample Shop');
+    expect(decodeURIComponent(opens[0]!)).toContain('0300 1234567');
+    expect(decodeURIComponent(opens[0]!)).toContain('Within 1 month');
 
     // Honest status message — not a fake "sent" confirmation
     const status = await page.locator('[data-form-status]').textContent();
@@ -121,6 +127,7 @@ test.describe('contact form', () => {
     await page.fill('#enq-name', 'Test Visitor');
     await page.selectOption('#enq-interest', { index: 1 });
     await page.fill('#enq-message', 'Hello there.');
+    await page.check('#enq-consent');
 
     // Clicking mail sets window.location.href — Playwright will attempt navigation to mailto
     // which is blocked; assert the honest status appears instead.
