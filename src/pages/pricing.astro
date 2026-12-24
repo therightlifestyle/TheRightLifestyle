@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Tag from '../components/Tag.astro';
+import PriceGuideSection from '../components/PriceGuideSection.astro';
+import { hasPriceGuide } from '../data/siteContent';
+import { links, wa, mail, pricingFacts } from '../data/brand';
+import { url } from '../utils/url';
+
+const proposalFacts: [string, string][] = [
+  ['Scope', 'What is included and what is outside the work'],
+  ['Deliverables', 'The specific work and files you will receive'],
+  ['Timeline', 'The proposed sequence and timing'],
+  ['Fixed price', 'The agreed price for the defined scope'],
+  ['Payment schedule', 'When payments are due, agreed before work'],
+  ['Exclusions & third-party costs', 'Listed clearly and approved before any commitment'],
+];
+
+const proposalNum = hasPriceGuide ? '04' : '03';
+const controlNum = hasPriceGuide ? '05' : '04';
+---
+
+<BaseLayout
+  title="Pricing"
+  description="How TRL pricing works: a free initial conversation, then a tailored written proposal with scope, deliverables, timeline, fixed project price, payment schedule and exclusions. No packages, no hidden charges."
+  path="/pricing/"
+>
+  <PageHero
+    kicker="Pricing & how we work"
+    title="Your vision. Your requirements. A price that makes sense."
+    lede="Every business and every project is different. Tell us what you need. We will understand your requirements, recommend a suitable approach and prepare a clear, fixed-price proposal together."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Pricing' }]}
+    facts={[
+      ['Free to start', 'Initial discussion — no consultation charge'],
+      ['Then', 'A tailored written proposal, if there is a fit'],
+      ['Before work', 'Scope, fixed price and terms agreed in writing'],
+      ['Packages', 'None — every project is scoped individually'],
+    ]}
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--lime" href={wa()} target="_blank" rel="noopener noreferrer">
+        Start a free conversation
+      </a>
+      <a class="btn btn--ghost-light" href={mail()}>Email TRL</a>
+    </Fragment>
+  </PageHero>
+
+  <!-- Free to start -->
+  <section class="section surface-chalk" id="discover" aria-labelledby="free-title">
+    <div class="wrap">
+      <div class="split split--visual">
+        <div class="stack" data-reveal>
+          <p class="kicker"><span class="section-num">01</span> Free to start</p>
+          <h2 class="section-head__title" id="free-title" style="font-size:var(--text-3xl)">Start with TRL for free.</h2>
+          <p class="body-lg">
+            The first conversation is for understanding the situation and seeing whether there is a
+            fit. You can ask questions, explain the idea and discuss what matters — without paying
+            a consultation fee.
+          </p>
+          <p class="body-lg">
+            <strong>Free means the conversation only.</strong> It does not mean free research,
+            audit, strategy document, design, website development, implementation or completed
+            deliverables. If a paid assessment or other work is recommended, its scope and fixed
+            price are presented for your approval first.
+          </p>
+          <div class="actions mt-s">
+            <a class="btn btn--blue" href={wa()} target="_blank" rel="noopener noreferrer">
+              Free conversation on WhatsApp
+            </a>
+            <a class="linkarrow" href={url(links.services)}>Explore services <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="contact-card" data-reveal="right">
+          <p class="kicker"><span class="section-num">00</span> Discover</p>
+          <h3 class="h3" style="font-size:var(--text-xl); margin-top:0.75rem">A useful first conversation.</h3>
+          <dl class="facts" style="margin-top:1.25rem">
+            <div class="fact"><dt>Initial discussion</dt><dd>Free — no consultation charge</dd></div>
+            <div class="fact"><dt>Your part</dt><dd>Share the idea, needs or problem in your own words</dd></div>
+            <div class="fact"><dt>Our part</dt><dd>Listen, ask questions and be honest about fit</dd></div>
+            <div class="fact"><dt>Commitment</dt><dd>No obligation to proceed</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- From conversation to delivery -->
+  <section class="section surface-stone" id="process" aria-labelledby="path-title">
+    <div class="wrap">
+      <SectionHead
+        num="02"
+        title="A clear path, with agreement before work."
+        lede="The scope, price and payment schedule are settled before execution begins."
+      >
+        <Fragment slot="kicker">From conversation to delivery</Fragment>
+      </SectionHead>
+
+      <div class="journey" data-reveal="fade">
+        <div class="journey__item">
+          <span class="journey__num">01</span>
+          <h3>Discover</h3>
+          <p>Explore the services and tell us about the idea. The initial conversation is free.</p>
+        </div>
+        <div class="journey__item">
+          <span class="journey__num">02</span>
+          <h3>Understand</h3>
+          <p>We discuss requirements, constraints, expectations and what a useful outcome looks like.</p>
+        </div>
+        <div class="journey__item">
+          <span class="journey__num">03</span>
+          <h3>Create a proposal</h3>
+          <p>A tailored written proposal makes scope and commitments clear before you decide.</p>
+        </div>
+        <div class="journey__item">
+          <span class="journey__num">04</span>
+          <h3>Agree a fixed price</h3>
+          <p>Both sides agree the price and payment arrangement in writing. No work begins before approval.</p>
+        </div>
+        <div class="journey__item">
+          <span class="journey__num">05</span>
+          <h3>Execute</h3>
+          <p>Work follows the agreed scope, deliverables, timeline and payment schedule.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The proposal -->
+  <section class="section surface-chalk" id="proposal" aria-labelledby="proposal-title">
+    <div class="wrap wrap--wide">
+      <div class="split split--wide-left">
+        <div class="stack" data-reveal>
+          <p class="kicker"><span class="section-num">{proposalNum}</span> Your tailored proposal</p>
+          <h2 class="section-head__title" id="proposal-title" style="font-size:var(--text-3xl)">
+            Clear scope. Agreed price. No surprises.
+          </h2>
+          <p class="body-lg">
+            Every proposal is based on the requirements discussed with you. The agreed fixed
+            project price covers the work and deliverables listed in that scope — not an undefined
+            package.
+          </p>
+          <p class="body-lg">
+            If something changes, we explain the impact and provide a separate written price for
+            approval. No hidden charges, no unauthorised extra work and no change to the agreed
+            scope without your approval.
+          </p>
+          <div class="actions mt-s">
+            <Tag kind="live" label="Free initial discussion" />
+          </div>
+        </div>
+        <div data-reveal="right">
+          <dl class="facts">
+            {
+              proposalFacts.map(([k, v]) => (
+                <div class="fact">
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <PriceGuideSection num="03" />
+
+  <!-- Before anything starts -->
+  <section class="section surface-dark" aria-labelledby="control-title">
+    <div class="wrap">
+      <SectionHead
+        num={controlNum}
+        title="You stay in control of the decision."
+        lede="Nothing moves without your written approval."
+      >
+        <Fragment slot="kicker">Before anything starts</Fragment>
+      </SectionHead>
+
+      <div class="grid grid--3">
+        <div class="card card--dark" data-reveal>
+          <span class="card__num">01</span>
+          <h3 class="card__title">Review the proposal</h3>
+          <p>Take time to check the deliverables, timeline, fixed price, payment schedule and exclusions.</p>
+          <span class="card__foot"><span>Ask a question</span></span>
+        </div>
+        <div class="card card--dark" data-reveal>
+          <span class="card__num">02</span>
+          <h3 class="card__title">Approve in writing</h3>
+          <p>The project moves forward only after both sides agree to the proposal and payment arrangement.</p>
+          <span class="card__foot"><span>Read the terms</span></span>
+        </div>
+        <div class="card card--dark" data-reveal>
+          <span class="card__num">03</span>
+          <h3 class="card__title">Keep scope clear</h3>
+          <p>If a new request or outside cost comes up, it is discussed and agreed separately before proceeding.</p>
+          <span class="card__foot"><span>How we work</span></span>
+        </div>
+      </div>
+
+      <p class="small mt-l" style="color:var(--silver); max-width:64ch" data-reveal="fade">
+        {pricingFacts.freeMeans} There are no subscription prices, discounts or invented packages
+        on this website — only individually scoped, written proposals.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Let's discuss your <em>project.</em>"
+    text="Start with a free conversation. Tell us what you need, and we will work through the requirements before preparing a tailored proposal for your review."
+  >
+    <a class="btn btn--lime btn--lg magnetic" href={url(links.contact)}>
+      Start a free conversation <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="btn btn--ghost-light btn--lg" href={mail()}>Email TRL</a>
+  </CtaBand>
+</BaseLayout>

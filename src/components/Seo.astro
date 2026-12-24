@@ -1,0 +1,109 @@
+---
+/**
+ * SEO component — unique titles, canonical, Open Graph, Twitter, JSON-LD.
+ * One source of truth for metadata. Person/founder structured data is
+ * emitted only when verified founder data exists in `siteContent.ts`.
+ */
+import { canonical } from '../utils/url';
+import { brand } from '../data/brand';
+import { founder, hasFounder } from '../data/siteContent';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  path,
+  image = '/images/og-image.png',
+  imageAlt = 'TRL — The Right Lifestyle. Ideas deserve execution.',
+  type = 'website',
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl = canonical(path);
+const fullTitle = path === '/' ? `${brand.fullName} · ${brand.tagline}` : `${title} · ${brand.fullName}`;
+const imageUrl = /^https?:\/\//.test(image)
+  ? image
+  : canonical(image.startsWith('/') ? image : `/${image}`);
+
+const defaultLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${canonical('')}#org`,
+      name: brand.fullName,
+      alternateName: 'TRL',
+      url: canonical('/'),
+      logo: `${canonical('/')}images/icon-512.png`,
+      email: 'officialtrlservice@gmail.com',
+      telephone: '+923190091457',
+      foundingLocation: { '@type': 'Place', name: brand.locationLabel },
+      areaServed: { '@type': 'Country', name: 'Pakistan' },
+      sameAs: [
+        'https://www.instagram.com/the.right.lifestyle/',
+        'https://www.tiktok.com/@the.right.lifestyle',
+      ],
+      description: brand.positioningShort,
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${canonical('')}#site`,
+      url: canonical('/'),
+      name: brand.fullName,
+      publisher: { '@id': `${canonical('')}#org` },
+      inLanguage: 'en',
+    },
+  ],
+};
+
+if (hasFounder && founder.name) {
+  const graph = defaultLd['@graph'] as unknown[];
+  const org = graph[0] as Record<string, unknown>;
+  org.founder = { '@id': `${canonical('')}#founder` };
+  graph.push({
+    '@type': 'Person',
+    '@id': `${canonical('')}#founder`,
+    name: founder.name,
+    jobTitle: founder.role,
+    url: canonical('/about/'),
+    ...(founder.photo ? { image: canonical(founder.photo) } : {}),
+  });
+}
+
+const ld = jsonLd ?? defaultLd;
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+{noindex && <meta name="robots" content="noindex, follow" />}
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={brand.fullName} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta property="og:locale" content="en_US" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+<meta name="twitter:image:alt" content={imageAlt} />
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(ld)} />

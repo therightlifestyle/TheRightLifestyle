@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FaqList from '../components/FaqList.astro';
+import { faqs } from '../data/faqs';
+import { links, contact, wa, mail } from '../data/brand';
+import { url } from '../utils/url';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a.join(' ') },
+  })),
+};
+---
+
+<BaseLayout
+  title="Questions"
+  description="Straight answers about TRL: services and availability, the free first conversation, proposals, pricing, payment, timelines, ownership, handover, revisions, privacy, contact and remote work."
+  path="/faq/"
+  jsonLd={jsonLd}
+>
+  <PageHero
+    kicker="Questions"
+    title="Straight answers, including the awkward ones."
+    lede="How the free initial discussion works, how tailored proposals are agreed, who owns the work and what this website does with your information."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Questions' }]}
+    facts={[
+      ['Questions', `${faqs.length} — answered plainly`],
+      ['Response time', contact.hours],
+      ['Missing something?', 'WhatsApp is the fastest way to ask'],
+    ]}
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--lime" href={wa()} target="_blank" rel="noopener noreferrer">
+        Ask on WhatsApp
+      </a>
+      <a class="btn btn--ghost-light" href={mail()}>Email TRL</a>
+    </Fragment>
+  </PageHero>
+
+  <section class="section surface-chalk">
+    <div class="wrap wrap--wide">
+      <div class="split split--wide-left split--sticky">
+        <div class="stack" data-reveal>
+          <div class="contact-card">
+            <h2 style="font-size:var(--text-lg)">Still unclear?</h2>
+            <p>Send the question. A one-line message is a perfectly good first contact.</p>
+            <div class="actions" style="margin-top:1rem">
+              <a class="btn btn--wa btn--sm" href={wa()} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </div>
+          </div>
+          <div class="contact-card">
+            <h2 style="font-size:var(--text-lg)">Useful pages</h2>
+            <ul style="display:flex; flex-direction:column; gap:0.6rem; margin-top:0.6rem">
+              <li><a href={url(links.pricing)}>Pricing & how we work</a></li>
+              <li><a href={url(links.process)}>How a project runs</a></li>
+              <li><a href={url(links.services)}>Services</a></li>
+              <li><a href={url(links.privacy)}>Privacy policy</a></li>
+            </ul>
+          </div>
+        </div>
+        <div data-reveal="fade">
+          <div class="faq-search">
+            <label class="visually-hidden" for="faq-filter">Filter questions</label>
+            <input
+              id="faq-filter"
+              type="search"
+              inputmode="search"
+              autocomplete="off"
+              placeholder="Filter questions — try “pricing”, “revisions”, “ownership”…"
+              data-faq-filter
+            />
+            <p class="faq-search__count" data-faq-count role="status" aria-live="polite">
+              All {faqs.length} questions shown.
+            </p>
+          </div>
+          <FaqList />
+          <p class="faq-search__empty" data-faq-empty hidden>
+            No questions match that. Ask it directly instead —
+            <a href={wa()} target="_blank" rel="noopener noreferrer">WhatsApp is the fastest way</a>,
+            or <a href={mail()}>email TRL</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Start with a <em>free conversation.</em>"
+    text="Tell us what you need. We will discuss the requirements and explain how a tailored proposal works before any paid work begins."
+  >
+    <a class="btn btn--lime btn--lg magnetic" href={url(links.contact)}>
+      Start a free conversation <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="btn btn--ghost-light btn--lg" href={mail()}>Email TRL</a>
+  </CtaBand>
+</BaseLayout>

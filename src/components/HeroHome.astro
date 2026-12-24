@@ -1,0 +1,62 @@
+---
+import { brand, links } from '../data/brand';
+import { url } from '../utils/url';
+import Tag from './Tag.astro';
+
+/**
+ * Homepage hero — clean minimal typography.
+ * Speaks first to individuals and new entrepreneurs with an idea.
+ * No diagram overlays the text at any viewport; the subtle grid is
+ * decorative background only and never carries meaning.
+ */
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__stage" aria-hidden="true">
+    <div class="hero__grid-lines"></div>
+  </div>
+
+  <div class="wrap wrap--wide hero__inner">
+    <div class="hero__copy">
+      <p class="hero__brandline" data-reveal>
+        <b>TRL®</b>
+        <span class="dot" aria-hidden="true"></span>
+        <span>{brand.descriptor}</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>{brand.locationLabel}</span>
+      </p>
+
+      <h1 class="hero__title" id="hero-title" data-reveal>
+        Ideas deserve<br />
+        <em>execution<span class="period">.</span></em>
+      </h1>
+
+      <p class="hero__sub" data-reveal>
+        For individuals and new entrepreneurs with an idea — a clear plan, a credible brand, and a
+        first website that turns ambition into something real. Business thinking. Creative
+        direction. Technology. Real-world execution.
+      </p>
+
+      <div class="actions hero__actions" data-reveal>
+        <a class="btn btn--blue btn--lg magnetic" href={url(links.contact)}>
+          Start a free conversation <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn--ghost-light btn--lg" href="#ecosystem">
+          Discover what we do <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="hero__proof" data-reveal>
+        <Tag kind="live" label="Technology · available now" />
+        <Tag kind="request" label="Business & creative · by request" />
+        <Tag kind="dev" label="Ventures · in development" />
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap wrap--wide hero__meta" data-reveal="fade">
+    <span>Ideas deserve execution.</span>
+    <span>Business · Creative · Technology · Ventures</span>
+    <span>Free first conversation</span>
+  </div>
+</section>

@@ -1,0 +1,42 @@
+---
+import SectionHead from './SectionHead.astro';
+import { testimonials, hasTestimonials } from '../data/siteContent';
+
+interface Props {
+  num: string;
+}
+
+const { num } = Astro.props;
+---
+
+{
+  hasTestimonials && (
+    <section class="section surface-stone" aria-label="Client testimonials">
+      <div class="wrap">
+        <SectionHead
+          num={num}
+          title="In their words."
+          lede="Published only with permission, exactly as given."
+        >
+          <Fragment slot="kicker">Client words</Fragment>
+        </SectionHead>
+
+        <div class="grid grid--3">
+          {testimonials.map((t) => (
+            <figure class="card" data-reveal style="margin:0">
+              <blockquote style="margin:0">
+                <p>“{t.quote}”</p>
+              </blockquote>
+              <figcaption class="card__foot" style="margin-top:1rem">
+                <span>
+                  {t.name}
+                  {t.role && <> — {t.role}</>}
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

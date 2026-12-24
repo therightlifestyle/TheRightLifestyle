@@ -1,0 +1,277 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroHome from '../components/HeroHome.astro';
+import Ecosystem from '../components/Ecosystem.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Tag from '../components/Tag.astro';
+import { brand, links, contact, wa, mail } from '../data/brand';
+import { capabilityRows } from '../data/services';
+import { projects } from '../data/projects';
+import { principles, audiences, journeyShort } from '../data/process';
+
+import { url } from '../utils/url';
+import { pricingFacts } from '../data/brand';
+---
+
+<BaseLayout
+  title="TRL — The Right Lifestyle"
+  description="TRL helps individuals and new entrepreneurs turn an idea into something real — a clear plan, a credible brand and a first website. Business guidance, brand identity, websites and automation. Ideas deserve execution."
+  path="/"
+>
+  <HeroHome />
+
+  <!-- 03 · Brand introduction -->
+  <section class="section surface-chalk" aria-labelledby="intro-title">
+    <div class="wrap">
+      <div class="split split--wide-left">
+        <div class="stack" data-reveal>
+          <p class="kicker"><span class="section-num">01</span> The brand</p>
+          <h2 class="section-head__title section-head__title--wide" id="intro-title" style="font-size:var(--text-3xl)">
+            Most ideas do not fail because they are wrong. They stall because nobody turns them into a working system.
+          </h2>
+        </div>
+        <div class="stack" data-reveal>
+          <p class="body-lg">{brand.positioning}</p>
+          <p class="body-lg">
+            That can mean a sharper brand, a website that finally explains the business, or a small
+            automated flow that removes an hour of copy-paste from every day. The work starts with
+            the situation — not the deliverable.
+          </p>
+          <div class="actions mt-s">
+            <a class="linkarrow" href={url(links.about)}>About the brand <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="linkarrow" href={url(links.process)}>How we work <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats mt-l" data-reveal="fade" style="margin-top:clamp(2.5rem,5vw,4rem)">
+        <div class="stat"><b>Free</b><span>Initial discussion</span></div>
+        <div class="stat"><b>Written</b><span>Scope & fixed price</span></div>
+        <div class="stat"><b>Four</b><span>Connected disciplines</span></div>
+        <div class="stat"><b>Zero</b><span>Tracking scripts</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · Four disciplines -->
+  <section class="section surface-stone" id="ecosystem" aria-labelledby="eco-title">
+    <div class="wrap wrap--wide">
+      <header class="section-head section-head--split" data-reveal="fade">
+        <div>
+          <p class="kicker"><span class="section-num">02</span> The TRL ecosystem / 01—04</p>
+          <h2 class="section-head__title section-head__title--wide" id="eco-title">
+            Four disciplines. One standard of execution.
+          </h2>
+        </div>
+        <p class="section-head__lede">
+          A connected system of ideas and execution. Each area is labelled honestly: what is
+          available now, what we take on by request, and what is still being built.
+        </p>
+      </header>
+
+      <Ecosystem />
+    </div>
+  </section>
+
+  <!-- 06 · Capabilities -->
+  <section class="section surface-chalk" aria-labelledby="cap-title">
+    <div class="wrap">
+      <SectionHead
+        num="03"
+        title="Where most projects start."
+        lede="Specific services and deliverables — every one carrying its honest availability label."
+      >
+        <Fragment slot="kicker">Capabilities</Fragment>
+      </SectionHead>
+
+      <div class="rows" data-reveal="fade">
+        {
+          capabilityRows.map((row) => (
+            <a class="row" href={url(row.href)}>
+              <span class="row__title">{row.title}</span>
+              <span class="row__desc">{row.desc}</span>
+              <span class="row__meta">
+                <Tag kind={row.status} />
+                <span class="row__arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="actions mt-l" data-reveal="fade">
+        <a class="btn btn--ghost" href={url(links.services)}>All services <span class="btn__arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href={url(links.pricing)}>How pricing works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · Selected work -->
+  <section class="section surface-sunken" aria-labelledby="work-title">
+    <div class="wrap wrap--wide">
+      <SectionHead
+        num="04"
+        title="Small portfolio. Honest labels."
+        lede="We are early. Everything shown here is real, a demonstration, or a template — and each one says which."
+      >
+        <Fragment slot="kicker">Selected work</Fragment>
+      </SectionHead>
+
+      <div class="grid grid--3">
+        {
+          projects.map((p) => (
+            <a class="card" href={`${url(links.work)}#${p.id}`} data-reveal>
+              <div class="card__top" style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem">
+                <span class="card__num">{p.num}</span>
+                <Tag kind={p.status} label={p.label} />
+              </div>
+              <h3 class="card__title">{p.title}</h3>
+              <p>{p.summary}</p>
+              <span class="card__foot">
+                <span>See entry</span>
+                <span class="card__arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="actions mt-l" data-reveal="fade">
+        <a class="linkarrow" href={url(links.work)}>See all work <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · Who TRL helps -->
+  <section class="section surface-chalk" aria-labelledby="help-title">
+    <div class="wrap">
+      <SectionHead
+        num="05"
+        title="Different starting points. The same need for something that works."
+        lede="TRL works with individuals, business owners and small teams. The offer changes with the situation; the standard does not."
+      >
+        <Fragment slot="kicker">Who we help</Fragment>
+      </SectionHead>
+
+      <div class="grid grid--3">
+        {
+          audiences.slice(0, 6).map((a) => (
+            <div class="card" data-reveal>
+              <h3 class="card__title" style="font-size:var(--text-lg)">{a.title}</h3>
+              <p>{a.text}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="actions mt-l" data-reveal="fade">
+        <a class="linkarrow" href={url(links.whoWeHelp)}>See who we help <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 · Method -->
+  <section class="section surface-stone" aria-labelledby="method-title">
+    <div class="wrap">
+      <SectionHead
+        num="06"
+        title="A connected execution journey."
+        lede="From first conversation to handover — scope and price agreed in writing before any work begins."
+      >
+        <Fragment slot="kicker">The method</Fragment>
+      </SectionHead>
+
+      <div class="journey" data-reveal="fade">
+        {
+          journeyShort.map((step, i) => (
+            <div class="journey__item">
+              <span class="journey__num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{step.title}</h3>
+              <p>{step.text}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="actions mt-l" data-reveal="fade">
+        <a class="btn btn--ghost" href={url(links.process)}>How we work <span class="btn__arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href={url(links.pricing)}>Pricing</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 · Brand philosophy, principles & ventures (merged) -->
+  <section class="section surface-dark" aria-label="Brand philosophy, principles and ventures">
+    <div class="wrap">
+      <SectionHead
+        num="07"
+        title="Trust, quality and responsibility."
+        lede="The philosophy and principles behind every engagement — including this website."
+      >
+        <Fragment slot="kicker">Brand philosophy</Fragment>
+      </SectionHead>
+
+      <div class="split split--wide-left">
+        <blockquote class="quote" data-reveal>
+          <span class="quote__mark" aria-hidden="true">“</span>{brand.philosophy}<span class="quote__mark" aria-hidden="true">”</span>
+          <span class="quote__by">TRL — brand philosophy</span>
+        </blockquote>
+        <div class="stack" data-reveal>
+          <p class="body-lg">
+            The work should create something useful — not just something that looks impressive. A
+            business that only serves its owner is a job with extra paperwork. The version worth
+            building creates room for someone else: a person who can run the process, a customer
+            who gets an answer without waking anyone.
+          </p>
+          <p class="body-lg">That is the test applied to every project — including this website.</p>
+          <div class="actions mt-s">
+            <a class="linkarrow linkarrow--light" href={url(links.about)}>Read about TRL <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid--4" style="margin-top:clamp(2.5rem,5vw,4rem)">
+        {
+          principles.map((p) => (
+            <a class="card card--dark" href={url(p.href)} data-reveal>
+              <span class="card__num">{p.num}</span>
+              <h3 class="card__title" style="font-size:var(--text-lg)">{p.title}</h3>
+              <p>{p.text}</p>
+              <span class="card__foot">
+                <span>{p.foot}</span>
+                <span class="card__arrow" aria-hidden="true">→</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="brand-merged__ventures" data-reveal="fade">
+        <Tag kind="dev" label="Ventures · in development" />
+        <p>
+          Future products, honestly labelled: templates & starter systems, small business tools,
+          guides & knowledge, and longer-horizon platforms. Nothing is for sale yet — no prices,
+          no dates, no waiting list. Only the direction.
+        </p>
+        <a class="linkarrow linkarrow--light" href={url(links.ventures)}>
+          See what is in development <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 · Contact conversion -->
+  <CtaBand
+    title="Start with a <em>conversation.</em>"
+    text={`${pricingFacts.freeDiscussion} ${pricingFacts.proposalPromise}`}
+  >
+    <a class="btn btn--lime btn--lg magnetic" href={url(links.contact)}>
+      Start a free conversation <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="btn btn--ghost-light btn--lg" href={wa()} target="_blank" rel="noopener noreferrer">
+      WhatsApp {contact.phoneDisplay}
+    </a>
+    <a class="btn btn--ghost-light btn--lg" href={mail()}>Email TRL</a>
+  </CtaBand>
+</BaseLayout>

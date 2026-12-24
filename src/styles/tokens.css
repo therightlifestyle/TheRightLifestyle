@@ -1,0 +1,110 @@
+/* ==========================================================================
+   TRL Design Tokens — the single source of truth for the visual system.
+   Palette: Hybrid Luxury × Editorial × Futuristic Technology.
+   Midnight + chalk form the foundation; electric blue is the signature;
+   lime and orange are rare signal accents.
+   ========================================================================== */
+
+:root {
+  /* ── Colour ─────────────────────────────────────────────────────────── */
+  --midnight: #101820;
+  --chalk: #f2f0e9;
+  --blue: #315cff;
+  --blue-deep: #2445d8;
+  --lime: #c7f36b;
+  --silver: #a7b0b8;
+  --stone: #d7d0c5;
+  --orange: #e66f48;
+  --slate: #283a45;
+
+  /* Semantic surfaces */
+  --bg: var(--chalk);
+  --bg-raised: #ffffff;
+  --bg-sunken: #e9e6dd;
+  --bg-dark: var(--midnight);
+  --bg-dark-raised: #16222c;
+
+  /* Semantic text */
+  --text: var(--midnight);
+  --text-soft: #3d4c56;
+  --text-mute: #45505a;
+  --text-on-dark: var(--chalk);
+  --text-on-dark-soft: #c9cdd2;
+  --text-on-dark-mute: var(--silver);
+
+  /* Semantic accents */
+  --accent: var(--blue);
+  --accent-text: var(--blue-deep); /* AA-safe small text on chalk */
+  --signal: var(--lime);
+  /* Burnt variant of signal orange — passes 4.5:1 as text on chalk/stone. */
+  --alert: #a3471c;
+  --line: rgba(16, 24, 32, 0.14);
+  --line-strong: rgba(16, 24, 32, 0.28);
+  --line-dark: rgba(242, 240, 233, 0.16);
+  --line-dark-strong: rgba(242, 240, 233, 0.34);
+
+  /* ── Typography ─────────────────────────────────────────────────────── */
+  --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+
+  /* Fluid type scale — custom, editorial proportions */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: clamp(0.95rem, 0.9rem + 0.25vw, 1.0625rem);
+  --text-lg: clamp(1.0625rem, 1rem + 0.4vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.1rem + 0.8vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.25rem + 1.4vw, 2.125rem);
+  --text-3xl: clamp(1.875rem, 1.45rem + 2.4vw, 3rem);
+  --text-4xl: clamp(2.25rem, 1.6rem + 3.6vw, 4.25rem);
+  --text-display: clamp(2.75rem, 1.6rem + 6.4vw, 7rem);
+  --text-quote: clamp(1.75rem, 1.2rem + 3vw, 3.5rem);
+
+  --leading-tight: 1.04;
+  --leading-snug: 1.16;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.7;
+
+  --tracking-tight: -0.03em;
+  --tracking-snug: -0.015em;
+  --tracking-wide: 0.14em;
+
+  /* ── Space & layout ─────────────────────────────────────────────────── */
+  --wrap: 72rem; /* 1152px content */
+  --wrap-wide: 86rem; /* 1376px wide */
+  --wrap-text: 42rem; /* reading measure */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section-y: clamp(4.5rem, 9vw, 8.5rem);
+  --section-y-tight: clamp(3rem, 6vw, 5.5rem);
+  --header-h: 4.5rem;
+
+  /* ── Radius, shadow, depth ──────────────────────────────────────────── */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 2px rgba(16, 24, 32, 0.06), 0 4px 14px rgba(16, 24, 32, 0.05);
+  --shadow-md: 0 2px 6px rgba(16, 24, 32, 0.07), 0 18px 44px rgba(16, 24, 32, 0.1);
+  --shadow-lg: 0 4px 10px rgba(16, 24, 32, 0.08), 0 36px 80px rgba(16, 24, 32, 0.16);
+  --shadow-dark: 0 24px 60px rgba(0, 0, 0, 0.45);
+
+  /* ── Motion ─────────────────────────────────────────────────────────── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+  --dur-fast: 160ms;
+  --dur: 320ms;
+  --dur-slow: 640ms;
+
+  /* ── Z-index ────────────────────────────────────────────────────────── */
+  --z-header: 100;
+  --z-fab: 150;
+  --z-overlay: 200;
+  --z-modal: 300;
+  --z-skip: 400;
+}
+
+/* Dark-section context: re-point semantic tokens where needed. */
+.on-dark {
+  --line: var(--line-dark);
+  --line-strong: var(--line-dark-strong);
+}

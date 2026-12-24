@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { brand, contact, legal, links, mail } from '../data/brand';
+import { url } from '../utils/url';
+
+const sections: { id: string; heading: string; body: string[] }[] = [
+  {
+    id: 'summary',
+    heading: 'The short version',
+    body: [
+      'This is a static website. It has no accounts, no database, no cookies, no analytics and no advertising scripts. Nothing you type into the enquiry form is transmitted to or stored by this site — the form only assembles a message in your browser and hands it to WhatsApp or your email app.',
+    ],
+  },
+  {
+    id: 'who',
+    heading: 'Who is responsible',
+    body: [
+      `${brand.fullName} (“TRL”) is a creative and technology brand based in ${brand.locationLabel}. For any privacy question, contact <a href="mailto:${contact.email}">${contact.email}</a>.`,
+    ],
+  },
+  {
+    id: 'website',
+    heading: 'What this website collects',
+    body: [
+      '<strong>Nothing directly.</strong> The site is served as static files. It sets no cookies, uses no storage for tracking, runs no analytics, and loads no third-party fonts, images or scripts. Fonts and artwork are self-hosted.',
+      'Like any web host, GitHub Pages records standard technical request information (such as IP address, browser type and the page requested) in server logs that are controlled by GitHub, not by TRL. See GitHub’s privacy statement for how that data is handled.',
+    ],
+  },
+  {
+    id: 'form',
+    heading: 'The enquiry form',
+    body: [
+      'The form on the contact page is processed entirely in your browser. When you choose “Send on WhatsApp” or “Send by email”, your device opens WhatsApp or your email application with a prepared message. No copy is sent to a TRL server, and none is stored on this website.',
+      'If you then send the message, it reaches TRL through WhatsApp or email — services with their own privacy policies — and TRL receives whatever you chose to include.',
+    ],
+  },
+  {
+    id: 'messages',
+    heading: 'What happens to messages you send',
+    body: [
+      'Messages sent by WhatsApp, email, Instagram or TikTok are kept only as long as needed to answer you and, if a project proceeds, to run and document it. They are not sold, rented or added to a marketing list, and no newsletter is operated.',
+      'You can ask for a copy of what is held about you, or ask for it to be deleted, by writing to the email address above. Requests are answered within a reasonable period.',
+    ],
+  },
+  {
+    id: 'third',
+    heading: 'Third-party services',
+    body: [
+      'Contact happens through WhatsApp (Meta), email, Instagram (Meta), TikTok (ByteDance) and site hosting (GitHub). Using those services means their own terms and privacy policies apply. TRL does not control them and does not share information with them beyond what you send directly.',
+    ],
+  },
+  {
+    id: 'payments',
+    heading: 'Payments',
+    body: [
+      'Payments for project work are arranged directly and described in the approved proposal. TRL does not process card details on this website and does not store financial account numbers. Payment records (amount, date, purpose) are retained for accounting purposes.',
+    ],
+  },
+  {
+    id: 'rights',
+    heading: 'Your rights',
+    body: [
+      'You may ask what personal information TRL holds about you, request a correction, or request deletion. Where a request conflicts with a legal or accounting obligation, that will be explained in the reply.',
+    ],
+  },
+  {
+    id: 'children',
+    heading: 'Children',
+    body: [
+      'The site is not directed at children and TRL does not knowingly collect information from anyone under 18. If you believe a child has sent information, write to the email above and it will be removed.',
+    ],
+  },
+  {
+    id: 'changes',
+    heading: 'Changes to this policy',
+    body: [
+      `If the site starts using analytics, a form backend or any other data collection, this page will be updated before those features go live, and the date at the top will change. Last update: ${legal.updated}.`,
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Privacy policy"
+  description="What the TRL website does with information — and what it deliberately does not do. Static site, no cookies, no analytics, no stored enquiries, honest explanations of WhatsApp and email."
+  path="/privacy/"
+>
+  <PageHero
+    kicker="Privacy"
+    title="Privacy policy."
+    lede="What this website does with information — and what it deliberately does not do."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Privacy' }]}
+    facts={[
+      ['Last updated', legal.updated],
+      ['Based in', brand.locationLabel],
+      ['Contact', contact.email],
+    ]}
+  />
+
+  <section class="section surface-chalk">
+    <div class="wrap wrap--wide">
+      <div class="legal-layout">
+        <nav class="legal-toc" aria-label="On this page" data-toc data-reveal="fade">
+          <h2>Contents</h2>
+          <ol>
+            {sections.map((s) => <li><a href={`#${s.id}`}>{s.heading}</a></li>)}
+          </ol>
+        </nav>
+
+        <div class="legal-body prose" data-reveal="fade">
+          {
+            sections.map((s) => (
+              <section id={s.id}>
+                <h2>{s.heading}</h2>
+                {s.body.map((p) => <p set:html={p} />)}
+              </section>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title="Questions about this <em>page?</em>" text="Write to us and you will get a plain answer — no scripts, no forms, no tracking.">
+    <a class="btn btn--lime btn--lg" href={mail()}>Email TRL</a>
+    <a class="btn btn--ghost-light btn--lg" href={url(links.contact)}>Contact page</a>
+  </CtaBand>
+</BaseLayout>

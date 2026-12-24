@@ -1,0 +1,118 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { links, contact, wa, mail } from '../data/brand';
+import { url } from '../utils/url';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Start a free conversation with TRL — WhatsApp, email, Instagram, TikTok, or a simple enquiry form that opens your own app. No consultation charge, no obligation, nothing stored on the website."
+  path="/contact/"
+>
+  <PageHero
+    kicker="Contact"
+    title="Tell us what you need."
+    lede="Start with a free conversation. A few honest sentences about your needs are enough; we can work through the requirements together."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Contact' }]}
+    facts={[
+      ['First step', 'A free initial conversation'],
+      ['Hours', contact.hours],
+      ['Languages', 'English'],
+      ['Location', 'Rawalpindi, Pakistan · remote-first'],
+    ]}
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--lime" href={wa()} target="_blank" rel="noopener noreferrer">
+        Start on WhatsApp <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="btn btn--ghost-light" href={mail()}>Email TRL</a>
+    </Fragment>
+    <Fragment slot="aside">
+      <p class="small" style="color:var(--text-on-dark-mute)">
+        No consultation charge. This first discussion is not free project work — paid work starts
+        only after you approve a written proposal.
+      </p>
+    </Fragment>
+  </PageHero>
+
+  <section class="section surface-chalk" aria-labelledby="form-title">
+    <div class="wrap wrap--wide">
+      <div class="contact-grid">
+        <div class="stack" data-reveal>
+          <p class="kicker"><span class="section-num">01</span> Enquiry</p>
+          <h2 class="section-head__title" id="form-title" style="font-size:var(--text-3xl)">Send an enquiry.</h2>
+          <p class="body-lg" style="max-width:56ch">
+            The initial discussion is free and carries no obligation. The form does not send
+            anything to a server and nothing is stored. When you press one of the buttons, it
+            assembles your message and opens WhatsApp or your email app with the text ready for you
+            to send.
+          </p>
+          <div class="mt-m">
+            <EnquiryForm />
+          </div>
+        </div>
+
+        <div class="contact-rail" data-reveal="right">
+          <div class="contact-card">
+            <h2>Direct contact</h2>
+            <ul>
+              <li>
+                <a href={wa()} target="_blank" rel="noopener noreferrer">
+                  WhatsApp {contact.phoneDisplay}
+                </a>
+              </li>
+              <li><a href={mail()}>{contact.email}</a></li>
+              <li>
+                <a href={contact.instagram} target="_blank" rel="noopener noreferrer">
+                  Instagram {contact.instagramHandle}
+                </a>
+              </li>
+              <li>
+                <a href={contact.tiktok} target="_blank" rel="noopener noreferrer">
+                  TikTok {contact.tiktokHandle}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-card">
+            <h2>Hours</h2>
+            <p>
+              <strong>{contact.hours}</strong><br />
+              {contact.hoursNote}
+            </p>
+          </div>
+
+          <div class="contact-card">
+            <h2>Before you write</h2>
+            <ul>
+              <li><a href={url(links.pricing)}>Pricing & how we work</a></li>
+              <li><a href={url(links.process)}>How a project runs</a></li>
+              <li><a href={url(links.faq)}>Questions people ask</a></li>
+            </ul>
+          </div>
+
+          <dl class="facts">
+            <div class="fact"><dt>First conversation</dt><dd>Free — no consultation charge</dd></div>
+            <div class="fact"><dt>Proposal</dt><dd>Tailored, written, before any paid work</dd></div>
+            <div class="fact"><dt>Storage</dt><dd>This site stores nothing you type</dd></div>
+            <div class="fact"><dt>Location</dt><dd>Rawalpindi, Pakistan · remote-first</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Let's discuss your <em>project.</em>"
+    text="The initial conversation is free. If there is a fit, you will receive a tailored written proposal with the scope and fixed price before any work begins."
+  >
+    <a class="btn btn--lime btn--lg magnetic" href={wa()} target="_blank" rel="noopener noreferrer">
+      WhatsApp {contact.phoneDisplay}
+    </a>
+    <a class="btn btn--ghost-light btn--lg" href={mail()}>Email TRL</a>
+  </CtaBand>
+</BaseLayout>

@@ -1,0 +1,42 @@
+---
+/**
+ * The previous founder page now leads to the brand About page
+ * without exposing any removed identity information.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../utils/url';
+
+const target = url('/about/');
+---
+
+<BaseLayout
+  title="About TRL — page moved"
+  description="The founder page has moved: the TRL brand About page now carries the brand story, purpose, philosophy, standards and long-term vision in one place."
+  path="/founder/"
+  noindex={true}
+>
+  <section class="surface-dark notfound">
+    <div class="wrap wrap--wide">
+      <p class="kicker" style="color:var(--silver)"><span class="section-num">Moved</span> About TRL</p>
+      <h1 style="font-size:var(--text-3xl); max-width:20ch; margin-top:1.5rem">
+        This page is now part of the brand.
+      </h1>
+      <p>
+        The founder page has become the About page — the brand story, philosophy and standards of
+        TRL in one place.
+      </p>
+      <div class="actions mt-l">
+        <a class="btn btn--lime btn--lg magnetic" href={target}>
+          Go to About TRL <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn--ghost-light btn--lg" href={url('/')}>Back to home</a>
+      </div>
+      <script is:inline set:html={`location.replace(${JSON.stringify(target)} + location.search);`} />
+      <noscript>
+        <p class="small" style="margin-top:1.5rem">
+          If you are not redirected automatically, <a href={target}>open the About page</a>.
+        </p>
+      </noscript>
+    </div>
+  </section>
+</BaseLayout>

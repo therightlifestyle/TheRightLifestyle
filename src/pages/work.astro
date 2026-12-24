@@ -1,0 +1,156 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Tag from '../components/Tag.astro';
+import Art from '../components/Art.astro';
+import TestimonialsSection from '../components/TestimonialsSection.astro';
+import { testimonials, hasTestimonials } from '../data/siteContent';
+
+const labelsNum = hasTestimonials ? '05' : '04';
+import { projects } from '../data/projects';
+import { links } from '../data/brand';
+import { url } from '../utils/url';
+---
+
+<BaseLayout
+  title="Selected work"
+  description="Three honest entries: one live project, one demonstration and one deliverable template. No invented clients, testimonials or statistics — every item is labelled."
+  path="/work/"
+>
+  <PageHero
+    kicker="Selected work"
+    title="Small portfolio. Every item labelled."
+    lede="TRL is early. Rather than fill this page with invented clients, it holds three honest entries: one live project, one demonstration and one deliverable template."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Work' }]}
+    facts={[
+      ['Entries', '3 — live, demonstration, template'],
+      ['Invented clients', '0'],
+      ['Testimonials', hasTestimonials ? `${testimonials.length} published with permission` : 'None published yet'],
+    ]}
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--lime" href={url(links.contact)}>
+        Start a free conversation <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="btn btn--ghost-light" href={url(links.process)}>How we work</a>
+    </Fragment>
+  </PageHero>
+
+  <section class="section surface-chalk">
+    <div class="wrap wrap--wide">
+      {
+        projects.map((p, i) => (
+          <article class:list={['work-entry', i % 2 === 1 && 'work-entry--flip']} id={p.id}>
+            <div data-reveal={i % 2 === 1 ? 'right' : 'left'}>
+              {p.imageKind === 'browser' ? (
+                <div class="browser">
+                  <div class="browser__bar" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                    <span class="browser__url">therightlifestyle.github.io/TheRightLifestyle</span>
+                  </div>
+                  <img
+                    src={url(p.image)}
+                    width="1600"
+                    height="1000"
+                    alt={p.imageAlt}
+                    loading={i === 0 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                </div>
+              ) : (
+                <Art name={p.image.replace('/images/', '').replace('.jpg', '')} alt={p.imageAlt} />
+              )}
+            </div>
+
+            <div class="work-entry__body" data-reveal>
+              <div class="work-entry__meta">
+                <span>{p.num}</span>
+                <span>·</span>
+                <span>{p.label}</span>
+                <Tag kind={p.status} />
+              </div>
+              <h2 class="work-entry__title">{p.title}</h2>
+              <p><strong>Objective:</strong> {p.objective}</p>
+              {p.bullets && (
+                <ul class="bullets">
+                  {p.bullets.map((b) => (
+                    <li>{b}</li>
+                  ))}
+                </ul>
+              )}
+              <dl class="facts">
+                {p.facts.map(([k, v]) => (
+                  <div class="fact">
+                    <dt>{k}</dt>
+                    <dd>{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              {p.note && (
+                <p class="small" style="color:var(--alert); font-weight:600">{p.note}</p>
+              )}
+              <div class="actions">
+                {p.id === 'trl-site' && (
+                  <a
+                    class="linkarrow"
+                    href="https://therightlifestyle.github.io/TheRightLifestyle/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open the live site <span class="arrow" aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {p.id === 'enquiry-flow' && (
+                  <a class="linkarrow" href={url(links.contact)}>
+                    Discuss a similar flow <span class="arrow" aria-hidden="true">→</span>
+                  </a>
+                )}
+                {p.id === 'systems-map' && (
+                  <a class="linkarrow" href={`${url(links.pricing)}#proposal`}>
+                    Discuss a possible scope <span class="arrow" aria-hidden="true">→</span>
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <TestimonialsSection num="04" />
+
+  <!-- How we label work -->
+  <section class="section surface-dark" aria-labelledby="labels">
+    <div class="wrap">
+      <div class="split split--wide-left">
+        <div class="stack" data-reveal>
+          <p class="kicker" style="color:var(--silver)"><span class="section-num">{labelsNum}</span> How we label work</p>
+          <h2 class="section-head__title" id="labels" style="font-size:var(--text-3xl)">Three words, used strictly.</h2>
+        </div>
+        <div class="stack" data-reveal>
+          <p class="body-lg"><strong style="color:var(--lime)">Live</strong> — built, deployed and running. You can open it and use it.</p>
+          <p class="body-lg"><strong style="color:var(--orange)">Demonstration</strong> — designed and documented to show an approach. No client involved, no data inside.</p>
+          <p class="body-lg"><strong style="color:#8ea4ff">Template</strong> — a deliverable structure used inside paid engagements.</p>
+          <p class="body-lg">
+            Testimonials, client names, awards or statistics are published only when they are
+            real, verified and shared with permission — never invented to fill a page.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Want to be the <em>next entry?</em>"
+    text="The first published client case studies will come from work done properly, with permission. If that sounds like the right pace, say hello."
+  >
+    <a class="btn btn--lime btn--lg magnetic" href={url(links.contact)}>
+      Start a free conversation <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="btn btn--ghost-light btn--lg" href={url(links.process)}>See how we work</a>
+  </CtaBand>
+</BaseLayout>

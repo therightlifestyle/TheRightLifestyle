@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Tag from '../components/Tag.astro';
+import { audiences } from '../data/process';
+import { links } from '../data/brand';
+import { url } from '../utils/url';
+---
+
+<BaseLayout
+  title="Who we help"
+  description="TRL works with individuals with ideas, new entrepreneurs, small and established businesses, online and local businesses, creators, professionals, small teams and future partners — in practical, specific situations."
+  path="/who-we-help/"
+>
+  <PageHero
+    kicker="Who we help"
+    title="Different starting points. The same need for something that works."
+    lede="TRL works with individuals, business owners and small teams. The offer changes with the situation; the standard does not."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'Who we help' }]}
+    facts={[
+      ['Technology & systems', 'Available now'],
+      ['Creative & business', 'By request'],
+      ['Digital products', 'In development'],
+      ['Reach', 'Pakistan-wide, remote-first'],
+    ]}
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--lime" href={url(links.contact)}>
+        Start a free conversation <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+    </Fragment>
+  </PageHero>
+
+  <section class="section surface-chalk" aria-labelledby="who-title">
+    <div class="wrap wrap--wide">
+      <SectionHead
+        num="01"
+        title="Where we are most useful."
+        lede="Nine situations TRL is built for — each linking to the area that fits it best."
+      >
+        <Fragment slot="kicker">Who it is for</Fragment>
+      </SectionHead>
+
+      <div class="audience" data-reveal="fade">
+        {
+          audiences.map((a) => (
+            <div class="audience__item">
+              <h3>{a.title}</h3>
+              <p>{a.text}</p>
+              <a class="linkarrow" href={url(a.href)}>
+                Relevant area <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Who it is not for -->
+  <section class="section surface-dark" aria-labelledby="notfor-title">
+    <div class="wrap">
+      <div class="split split--wide-left">
+        <div class="stack" data-reveal>
+          <p class="kicker" style="color:var(--silver)"><span class="section-num">02</span> Who it is not for</p>
+          <h2 class="section-head__title" id="notfor-title" style="font-size:var(--text-3xl)">
+            Honest exclusions are part of the service.
+          </h2>
+        </div>
+        <div class="stack" data-reveal>
+          <p class="body-lg">
+            TRL is not the right choice if you need a large agency with a media budget, a 24/7
+            support desk, or a guaranteed ranking on Google. Those are different businesses.
+          </p>
+          <p class="body-lg">
+            It is also not the right choice if the plan is to launch fast and fix everything later.
+            The work is deliberately finished before it is called finished — and not every visitor
+            is automatically a suitable customer.
+          </p>
+          <div class="actions mt-s">
+            <Tag kind="request" label="Fit checked honestly" />
+            <a class="linkarrow linkarrow--light" href={url(links.services)}>See the services in detail <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Not sure where you <em>fit?</em>"
+    text="Send a short description of the situation. We will tell you which area it belongs to — or that it belongs somewhere else."
+  >
+    <a class="btn btn--lime btn--lg magnetic" href={url(links.contact)}>
+      Start a free conversation <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="btn btn--ghost-light btn--lg" href={url(links.faq)}>Read the questions</a>
+  </CtaBand>
+</BaseLayout>

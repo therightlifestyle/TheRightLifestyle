@@ -1,0 +1,49 @@
+---
+import SectionHead from './SectionHead.astro';
+import { visiblePriceGuide, hasPriceGuide } from '../data/siteContent';
+import { url } from '../utils/url';
+
+interface Props {
+  num: string;
+}
+
+const { num } = Astro.props;
+---
+
+{
+  hasPriceGuide && (
+    <section class="section surface-stone" id="starting-points" aria-label="Pricing guide">
+      <div class="wrap">
+        <SectionHead
+          num={num}
+          title="Starting points, before your tailored proposal."
+          lede="Verified starting-from prices. Your fixed project price is still scoped individually and agreed in writing — these are starting points, not packages."
+        >
+          <Fragment slot="kicker">Pricing guide</Fragment>
+        </SectionHead>
+
+        <div class="grid grid--2">
+          {visiblePriceGuide.map((item) => (
+            <a class="card" href={url(item.href)} data-reveal>
+              <span class="card__num">{item.area}</span>
+              <h3 class="card__title">{item.title}</h3>
+              <p>{item.description}</p>
+              <p>
+                <strong>
+                  Starting from {item.startingFrom}
+                </strong>
+                {item.note && <> — {item.note}</>}
+              </p>
+              <span class="card__foot">
+                <span>Discuss your scope</span>
+                <span class="card__arrow" aria-hidden="true">
+                  →
+                </span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

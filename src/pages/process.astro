@@ -1,0 +1,191 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHead from '../components/SectionHead.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { journey } from '../data/process';
+import { links, contact } from '../data/brand';
+import { url } from '../utils/url';
+
+const first = journey.slice(0, 5);
+const second = journey.slice(5);
+---
+
+<BaseLayout
+  title="How we work"
+  description="The complete TRL client journey — initial conversation, requirements, written proposal, approval, execution, testing, delivery, handover and agreed post-delivery support."
+  path="/process/"
+>
+  <PageHero
+    kicker="How we work"
+    title="A clear process from first message to handover."
+    lede="No mystery, no disappearing act. This is the entire process — including what you are expected to provide and when you will hear from us."
+    crumbs={[{ label: 'Home', href: '/' }, { label: 'How we work' }]}
+    figure={{
+      src: '/TheRightLifestyle/images/art-flow-1600.webp',
+      srcset: '/TheRightLifestyle/images/art-flow-800.webp 800w, /TheRightLifestyle/images/art-flow-1600.webp 1600w',
+      avif: '/TheRightLifestyle/images/art-flow-800.avif 800w, /TheRightLifestyle/images/art-flow-1600.avif 1600w',
+      alt: 'Glowing blue nodes and thin lines forming a branching workflow on a midnight background.',
+      caption: 'Free initial discussion · scope agreed in writing',
+    }}
+  >
+    <Fragment slot="actions">
+      <a class="btn btn--lime" href={url(links.contact)}>
+        Start a free conversation <span class="btn__arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="btn btn--ghost-light" href={url(links.pricing)}>How pricing works</a>
+    </Fragment>
+  </PageHero>
+
+  <!-- The journey -->
+  <section class="section surface-chalk" aria-labelledby="journey-title">
+    <div class="wrap">
+      <SectionHead
+        num="01"
+        title="What happens, in order."
+        lede="Every stage is clear. You know what is being discussed, what is proposed and what has been approved before work begins."
+      >
+        <Fragment slot="kicker">The journey · 9 stages</Fragment>
+      </SectionHead>
+
+      <div class="grid grid--2">
+        <div class="steps" data-reveal="fade">
+          {
+            first.map((step) => (
+              <div class="step">
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            ))
+          }
+        </div>
+        <div class="steps" data-reveal="fade" style="counter-reset: step 5">
+          {
+            second.map((step) => (
+              <div class="step">
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Working together -->
+  <section class="section surface-stone" aria-labelledby="together-title">
+    <div class="wrap">
+      <SectionHead
+        num="02"
+        title="Communication, approvals and delivery."
+        lede="All three are agreed before work starts, not negotiated afterwards."
+      >
+        <Fragment slot="kicker">Working together</Fragment>
+      </SectionHead>
+
+      <div class="grid grid--3">
+        <div class="card" data-reveal>
+          <span class="card__num">01</span>
+          <h3 class="card__title">Communication</h3>
+          <p>
+            WhatsApp for day-to-day, email for anything that needs a record. Replies during
+            {contact.hours}. One thread per project, so nothing lives in a personal chat.
+          </p>
+          <span class="card__foot"><span>Contact</span></span>
+        </div>
+        <div class="card" data-reveal>
+          <span class="card__num">02</span>
+          <h3 class="card__title">Approvals</h3>
+          <p>
+            Review points, feedback rounds and approval responsibilities are defined in the project
+            proposal. Any change to scope is discussed and approved in writing before additional
+            work starts.
+          </p>
+          <span class="card__foot"><span>Pricing</span></span>
+        </div>
+        <div class="card" data-reveal>
+          <span class="card__num">03</span>
+          <h3 class="card__title">Delivery</h3>
+          <p>
+            Where relevant, work is shared for review and tested against the requirements in the
+            proposal — devices, keyboard, links, forms, speed. Delivery follows the agreed approval
+            steps.
+          </p>
+          <span class="card__foot"><span>Handover</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What we need from you -->
+  <section class="section surface-chalk" aria-labelledby="inputs-title">
+    <div class="wrap">
+      <div class="split split--visual">
+        <div class="stack" data-reveal>
+          <p class="kicker"><span class="section-num">03</span> What we need from you</p>
+          <h2 class="section-head__title" id="inputs-title" style="font-size:var(--text-3xl)">
+            A project moves at the speed of its agreed inputs.
+          </h2>
+          <p class="body-lg">
+            Most delays are not technical. They are a missing logo file, an unanswered question
+            about prices, or copy that never arrives.
+          </p>
+          <p class="body-lg">
+            The proposal will identify the content, access, approvals and other inputs needed for
+            your project before a start date is agreed.
+          </p>
+          <div class="actions mt-s">
+            <a class="linkarrow" href={url(links.pricing)}>How project pricing works <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <div class="stack" data-reveal="right">
+          <dl class="facts">
+            <div class="fact"><dt>Content</dt><dd>Text, images and logo files — or a decision to have us write it</dd></div>
+            <div class="fact"><dt>Access</dt><dd>Domain, hosting and any account we need to work in</dd></div>
+            <div class="fact"><dt>Decisions</dt><dd>An agreed approval contact and response process</dd></div>
+            <div class="fact"><dt>Feedback</dt><dd>The review process stated in the proposal</dd></div>
+            <div class="fact"><dt>Time zone</dt><dd>Pakistan Standard Time, UTC+5</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing agreement strip -->
+  <section class="section surface-dark">
+    <div class="wrap">
+      <div class="split split--wide-left">
+        <div class="stack" data-reveal>
+          <p class="kicker" style="color:var(--silver)"><span class="section-num">04</span> Pricing & agreement</p>
+          <h2 class="section-head__title" style="font-size:var(--text-3xl)">Talk first. Agree before work.</h2>
+        </div>
+        <div class="stack" data-reveal>
+          <p class="body-lg">
+            The initial conversation is free and carries no obligation. It does not include an
+            audit, design, development or completed deliverable.
+          </p>
+          <p class="body-lg">
+            If there is a fit, TRL prepares a tailored written proposal. It states the fixed price
+            for the agreed scope, deliverables, timeline, payment schedule and exclusions. No work
+            starts, and no additional cost is incurred, without your approval.
+          </p>
+          <div class="actions mt-s">
+            <a class="btn btn--lime" href={url(links.pricing)}>How pricing works</a>
+            <a class="btn btn--ghost-light" href={url(links.contact)}>Start a free conversation</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Start with a <em>free conversation.</em>"
+    text="Tell us what you need. We will discuss the requirements and prepare a written proposal before any paid work begins."
+  >
+    <a class="btn btn--lime btn--lg magnetic" href={url(links.contact)}>
+      Start a free conversation <span class="btn__arrow" aria-hidden="true">→</span>
+    </a>
+    <a class="btn btn--ghost-light btn--lg" href={url(links.faq)}>Read the questions</a>
+  </CtaBand>
+</BaseLayout>

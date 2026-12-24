@@ -1,0 +1,42 @@
+---
+/**
+ * Responsive artwork figure — explicit dimensions, responsive srcset,
+ * lazy loading below the fold, descriptive alt text.
+ */
+import { url } from '../utils/url';
+
+interface Props {
+  name: string;
+  alt: string;
+  ratio?: 'wide' | 'square' | 'tall';
+  caption?: string;
+  priority?: boolean;
+  class?: string;
+}
+
+const { name, alt, ratio = 'wide', caption, priority = false, class: className = '' } = Astro.props;
+
+const base = url(`/images/${name}`);
+---
+
+<figure class:list={['fig', `fig--ratio`, `fig--${ratio}`, className]}>
+  <picture>
+    <source
+      type="image/avif"
+      srcset={`${base}-800.avif 800w, ${base}-1600.avif 1600w`}
+      sizes="(max-width: 900px) 100vw, 50vw"
+    />
+    <img
+      src={`${base}-1600.webp`}
+      srcset={`${base}-800.webp 800w, ${base}-1600.webp 1600w`}
+      sizes="(max-width: 900px) 100vw, 50vw"
+      width="1600"
+      height="1000"
+      alt={alt}
+      loading={priority ? 'eager' : 'lazy'}
+      fetchpriority={priority ? 'high' : 'auto'}
+      decoding="async"
+    />
+  </picture>
+  {caption && <figcaption class="fig__cap">{caption}</figcaption>}
+</figure>
